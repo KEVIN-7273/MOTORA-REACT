@@ -1,40 +1,48 @@
 import React from "react";
 import { Box, Stack } from "@mui/material";
-
-export interface SampleItem {
-  name: string;
-  partNumber: string;
-  price: number;
-  quantity: number;
-}
+import { Order, OrderItem } from "../../../lib/types/order";
+import { Product } from "../../../lib/types/product";
+import { serverApi } from "../../../lib/config";
 
 interface OrderBoxProps {
-  items: SampleItem[];
-  delivery: number;
+  order: Order;
   children?: React.ReactNode;
 }
 
 export default function OrderBox(props: OrderBoxProps) {
-  const { items, delivery, children } = props;
-  const itemsPrice = items.reduce((a, item) => a + item.price * item.quantity, 0);
+  const { order, children } = props;
+  const itemsPrice = order.orderTotal - order.orderDelivery;
 
   return (
     <Box className="order-main-box">
       <Box className="order-box-scroll">
-        {items.map((item) => (
-          <Stack key={item.partNumber} className="orders-name-price">
-            <img src="/img/part-placeholder.svg" className="order-dish-img" alt="" />
-            <Box className="title-dish">
-              <Box>{item.name}</Box>
-              <span>{item.partNumber}</span>
-            </Box>
-            <Stack className="price-box">
-              <p>${item.price}</p>
-              <span>x {item.quantity}</span>
-              <p className="item-total">${item.price * item.quantity}</p>
+        {order.orderItems.map((item: OrderItem) => {
+          const product = order.productData.find(
+            (ele: Product) => item.productId === ele._id
+          );
+          if (!product) return null;
+          const imagePath = product.productImages?.[0]
+            ? `${serverApi}/${product.productImages[0]}`
+            : "/img/part-placeholder.svg";
+          return (
+            <Stack key={item._id} className="orders-name-price">
+              <img src={imagePath} className="order-dish-img" alt="" />
+              <Box className="title-dish">
+                <Box>{product.productName}</Box>
+                <span>
+                  {product.productBrand} · {product.productPartNumber}
+                </span>
+              </Box>
+              <Stack className="price-box">
+                <p>${item.itemPrice}</p>
+                <span>x {item.itemQuantity}</span>
+                <p className="item-total">
+                  ${item.itemPrice * item.itemQuantity}
+                </p>
+              </Stack>
             </Stack>
-          </Stack>
-        ))}
+          );
+        })}
       </Box>
 
       <Stack className="total-price-box">
@@ -43,10 +51,10 @@ export default function OrderBox(props: OrderBoxProps) {
           <p>${itemsPrice}</p>
           <span>+</span>
           <p>Delivery</p>
-          <p>${delivery}</p>
+          <p>${order.orderDelivery}</p>
           <span>=</span>
           <p>Total</p>
-          <p className="total-sum">${itemsPrice + delivery}</p>
+          <p className="total-sum">${order.orderTotal}</p>
         </Stack>
         <Stack className="order-buttons">{children}</Stack>
       </Stack>

@@ -214,3 +214,7 @@
     align-items: flex-start;
   }
 }
+
+.order-list {
+  gap: 16px;
+}
