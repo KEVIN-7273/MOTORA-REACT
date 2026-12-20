@@ -1,12 +1,36 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
-import { useParams } from "react-router-dom";
-import { Box, Button, Container, Rating, Stack } from "@mui/material";
+import { Link, useParams } from "react-router-dom";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  Container,
+  IconButton,
+  Rating,
+  Skeleton,
+  Stack,
+  Tab,
+  Tabs,
+} from "@mui/material";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import { FreeMode, Navigation, Thumbs, Zoom } from "swiper/modules";
+import { motion } from "framer-motion";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import RemoveIcon from "@mui/icons-material/Remove";
+import AddIcon from "@mui/icons-material/Add";
+import NavigateNextIcon from "@mui/icons-material/NavigateNext";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import ReplayOutlinedIcon from "@mui/icons-material/ReplayOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
 import Reviews from "./Reviews";
+import PartsSlider from "../../components/partsSlider";
 import { setChosenProduct, setStore } from "./slice";
 import { retrieveChosenProduct, retrieveStore } from "./selector";
 import { Product } from "../../../lib/types/product";
@@ -16,6 +40,11 @@ import { CartItem } from "../../../lib/types/search";
 import { serverApi } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
+import "swiper/css";
+import "swiper/css/free-mode";
+import "swiper/css/navigation";
+import "swiper/css/thumbs";
+import "swiper/css/zoom";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -40,7 +69,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { setStore, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { store } = useSelector(storeRetriever);
-  const [imageIndex, setImageIndex] = useState<number>(0);
+  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+  const [quantity, setQuantity] = useState<number>(1);
+  const [tab, setTab] = useState<string>("description");
+  const [related, setRelated] = useState<Product[]>([]);
 
   const getProductHandler = () => {
     const product = new ProductService();
@@ -51,7 +83,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
   };
 
   useEffect(() => {
-    setImageIndex(0);
+    setQuantity(1);
+    setTab("description");
+    setThumbsSwiper(null);
+    window.scrollTo(0, 0);
     getProductHandler();
 
     const member = new MemberService();
@@ -62,43 +97,130 @@ export default function ChosenProduct(props: ChosenProductProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
 
-  if (!chosenProduct || chosenProduct._id !== productId) return null;
+  const category = chosenProduct?.productCategory;
+  useEffect(() => {
+    if (!category) return;
+    const product = new ProductService();
+    product
+      .getProducts({ page: 1, limit: 9, order: "productViews", productCategory: category })
+      .then((data) => setRelated(data.filter((ele) => ele._id !== productId)))
+      .catch((err) => console.log(err));
+  }, [category, productId]);
+
+  if (!chosenProduct || chosenProduct._id !== productId) {
+    return (
+      <div className="chosen-product">
+        <Container>
+          <Stack className="chosen-frame">
+            <Skeleton variant="rounded" className="skeleton-gallery" />
+            <Stack className="chosen-info">
+              <Skeleton width="20%" />
+              <Skeleton width="70%" height={50} />
+              <Skeleton width="40%" />
+              <Skeleton variant="rounded" height={120} />
+            </Stack>
+          </Stack>
+        </Container>
+      </div>
+    );
+  }
 
   const images = chosenProduct.productImages.length
     ? chosenProduct.productImages.map((image) => `${serverApi}/${image}`)
     : ["/img/part-placeholder.svg"];
   const vehicles = chosenProduct.productVehicles as Vehicle[];
+  const [description, photoCredit] = (chosenProduct.productDesc ?? "").split(
+    "\n\nPhoto:"
+  );
+  const left = chosenProduct.productLeftCount;
+  const categoryName = chosenProduct.productCategory.replace("_", " & ");
+
+  /** HANDLERS **/
+  const addHandler = () => {
+    onAdd({
+      _id: chosenProduct._id,
+      quantity: quantity,
+      name: chosenProduct.productName,
+      price: chosenProduct.productPrice,
+      image: chosenProduct.productImages[0],
+    });
+    setQuantity(1);
+  };
 
   return (
     <div className="chosen-product">
       <Container>
-        <Stack className="chosen-frame">
-          <Stack className="chosen-gallery">
-            <Box className="main-image">
-              <img src={images[imageIndex]} alt={chosenProduct.productName} />
-            </Box>
-            {images.length > 1 && (
-              <Stack className="thumbs">
-                {images.map((image, index) => (
-                  <Box
-                    key={image}
-                    className={index === imageIndex ? "thumb active" : "thumb"}
-                    onClick={() => setImageIndex(index)}
-                  >
-                    <img src={image} alt="" />
-                  </Box>
-                ))}
-              </Stack>
-            )}
-          </Stack>
+        <Breadcrumbs
+          className="chosen-crumbs"
+          separator={<NavigateNextIcon fontSize="small" />}
+        >
+          <Link to="/">Home</Link>
+          <Link to="/products">Parts</Link>
+          <Link
+            to={`/products?category=${chosenProduct.productCategory}`}
+            className="capitalize"
+          >
+            {categoryName.toLowerCase()}
+          </Link>
+          <span>{chosenProduct.productName}</span>
+        </Breadcrumbs>
 
-          <Stack className="chosen-info">
-            <span className="info-category">
-              {chosenProduct.productCategory.replace("_", " & ")}
-            </span>
+        <Stack className="chosen-frame">
+          <motion.div
+            className="chosen-gallery"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Swiper
+              className="main-swiper"
+              modules={[FreeMode, Navigation, Thumbs, Zoom]}
+              navigation={images.length > 1}
+              zoom
+              loop={images.length > 1}
+              thumbs={{
+                swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+              }}
+            >
+              {images.map((image) => (
+                <SwiperSlide key={image}>
+                  <div className="swiper-zoom-container">
+                    <img src={image} alt={chosenProduct.productName} />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+            {images.length > 1 && (
+              <Swiper
+                className="thumbs-swiper"
+                modules={[FreeMode, Thumbs]}
+                onSwiper={setThumbsSwiper}
+                spaceBetween={10}
+                slidesPerView={4}
+                freeMode
+                watchSlidesProgress
+              >
+                {images.map((image) => (
+                  <SwiperSlide key={image}>
+                    <img src={image} alt="" />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            )}
+            <Box className="zoom-hint">Double click the photo to zoom</Box>
+          </motion.div>
+
+          <motion.div
+            className="chosen-info"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="info-category">{categoryName}</span>
             <Box className="info-name">{chosenProduct.productName}</Box>
             <Box className="info-sub">
-              {chosenProduct.productBrand} · {chosenProduct.productPartNumber}
+              {chosenProduct.productBrand} · Part no.{" "}
+              <b>{chosenProduct.productPartNumber}</b>
             </Box>
             <Stack className="info-rating">
               <Rating
@@ -107,34 +229,65 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 readOnly
               />
               <span>
-                {chosenProduct.productRating.toFixed(1)} (
-                {chosenProduct.productReviews} reviews)
+                {chosenProduct.productRating.toFixed(1)} ·{" "}
+                {chosenProduct.productReviews} reviews
               </span>
               <span className="views">
                 <VisibilityOutlinedIcon fontSize="small" />
-                {chosenProduct.productViews}
+                {chosenProduct.productViews} views
               </span>
             </Stack>
-            <Box className="info-desc">
-              {chosenProduct.productDesc
-                ? chosenProduct.productDesc
-                : "No description"}
+
+            <Box className="info-price">${chosenProduct.productPrice}</Box>
+            <Box className={left > 0 ? "info-stock in" : "info-stock out"}>
+              {left > 0 ? <CheckCircleIcon /> : <CancelIcon />}
+              {left > 0
+                ? left < 10
+                  ? `Only ${left} left in stock`
+                  : `In stock (${left})`
+                : "Sold out"}
             </Box>
 
-            <Box className="vehicles-title">Fits these cars</Box>
-            <Stack className="vehicle-chips">
-              {vehicles.length !== 0 ? (
-                vehicles.map((vehicle: Vehicle) => (
-                  <span key={vehicle._id} className="vehicle-chip">
-                    {vehicle.vehicleBrand} {vehicle.vehicleModel}{" "}
-                    {vehicle.vehicleYear}
-                  </span>
-                ))
-              ) : (
-                <span className="vehicle-chip universal">
-                  Universal part (fits all cars)
-                </span>
-              )}
+            <Stack className="buy-row">
+              <Stack className="qty-box">
+                <IconButton
+                  size="small"
+                  disabled={quantity <= 1}
+                  onClick={() => setQuantity(quantity - 1)}
+                >
+                  <RemoveIcon fontSize="small" />
+                </IconButton>
+                <span>{quantity}</span>
+                <IconButton
+                  size="small"
+                  disabled={quantity >= left}
+                  onClick={() => setQuantity(quantity + 1)}
+                >
+                  <AddIcon fontSize="small" />
+                </IconButton>
+              </Stack>
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<AddShoppingCartIcon />}
+                className="add-button"
+                disabled={left === 0}
+                onClick={addHandler}
+              >
+                Add to cart · ${chosenProduct.productPrice * quantity}
+              </Button>
+            </Stack>
+
+            <Stack className="perks">
+              <Box>
+                <VerifiedOutlinedIcon /> Checked quality
+              </Box>
+              <Box>
+                <LocalShippingOutlinedIcon /> Free delivery from $100
+              </Box>
+              <Box>
+                <ReplayOutlinedIcon /> Easy return in 14 days
+              </Box>
             </Stack>
 
             {store && (
@@ -155,40 +308,73 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 </Box>
               </Stack>
             )}
-
-            <Stack className="buy-box">
-              <Box>
-                <Box className="info-price">${chosenProduct.productPrice}</Box>
-                <Box className="info-stock">
-                  {chosenProduct.productLeftCount > 0
-                    ? `In stock: ${chosenProduct.productLeftCount}`
-                    : "Sold out"}
-                </Box>
-              </Box>
-              <Button
-                variant="contained"
-                size="large"
-                startIcon={<ShoppingCartOutlinedIcon />}
-                className="add-button"
-                disabled={chosenProduct.productLeftCount === 0}
-                onClick={() => {
-                  onAdd({
-                    _id: chosenProduct._id,
-                    quantity: 1,
-                    name: chosenProduct.productName,
-                    price: chosenProduct.productPrice,
-                    image: chosenProduct.productImages[0],
-                  });
-                }}
-              >
-                Add to cart
-              </Button>
-            </Stack>
-          </Stack>
+          </motion.div>
         </Stack>
 
-        <Reviews productId={productId} reloadProduct={getProductHandler} />
+        <Box className="detail-tabs">
+          <Tabs value={tab} onChange={(e, value) => setTab(value)}>
+            <Tab label="Description" value="description" />
+            <Tab label={`Compatibility (${vehicles.length || "all"})`} value="fits" />
+            <Tab label={`Reviews (${chosenProduct.productReviews})`} value="reviews" />
+          </Tabs>
+
+          <Box className="tab-panel">
+            {tab === "description" && (
+              <Box>
+                <p className="desc-text">
+                  {description ? description : "No description"}
+                </p>
+                {photoCredit && (
+                  <p className="photo-credit">Photo: {photoCredit.trim()}</p>
+                )}
+              </Box>
+            )}
+
+            {tab === "fits" &&
+              (vehicles.length !== 0 ? (
+                <Box className="fits-table">
+                  <Stack className="fits-row head">
+                    <span>Brand</span>
+                    <span>Model</span>
+                    <span>Year</span>
+                  </Stack>
+                  {vehicles.map((vehicle: Vehicle) => (
+                    <Stack key={vehicle._id} className="fits-row">
+                      <span>{vehicle.vehicleBrand}</span>
+                      <span>{vehicle.vehicleModel}</span>
+                      <span>{vehicle.vehicleYear}</span>
+                    </Stack>
+                  ))}
+                </Box>
+              ) : (
+                <Box className="universal-note">
+                  This is a universal part. It fits all cars with the same size
+                  or socket.
+                </Box>
+              ))}
+
+            {tab === "reviews" && (
+              <Reviews
+                productId={productId}
+                rating={chosenProduct.productRating}
+                count={chosenProduct.productReviews}
+                reloadProduct={getProductHandler}
+              />
+            )}
+          </Box>
+        </Box>
       </Container>
+
+      {related.length !== 0 && (
+        <PartsSlider
+          id="related"
+          title="Related parts"
+          subtitle={`More parts from ${categoryName.toLowerCase()}`}
+          products={related}
+          onAdd={onAdd}
+          emptyText=""
+        />
+      )}
     </div>
   );
 }

@@ -112,7 +112,7 @@ export default function Basket(props: BasketProps) {
                       -
                     </button>
                     <span>{item.quantity}</span>
-                    <button className="add" onClick={() => onAdd(item)}>
+                    <button className="add" onClick={() => onAdd({ ...item, quantity: 1 })}>
                       +
                     </button>
                   </Stack>

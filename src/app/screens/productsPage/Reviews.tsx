@@ -11,11 +11,13 @@ import ReviewService from "../../services/ReviewService";
 
 interface ReviewsProps {
   productId: string;
+  rating: number;
+  count: number;
   reloadProduct: () => void;
 }
 
 export default function Reviews(props: ReviewsProps) {
-  const { productId, reloadProduct } = props;
+  const { productId, rating, count, reloadProduct } = props;
   const { authMember } = useGlobals();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewInquiry, setReviewInquiry] = useState<ReviewInquiry>({
@@ -65,7 +67,13 @@ export default function Reviews(props: ReviewsProps) {
 
   return (
     <Stack className="reviews-frame">
-      <Box className="category-title">Reviews</Box>
+      <Stack className="review-summary">
+        <Box className="summary-number">{rating.toFixed(1)}</Box>
+        <Box>
+          <Rating value={rating} precision={0.5} readOnly />
+          <Box className="summary-text">Based on {count} reviews</Box>
+        </Box>
+      </Stack>
 
       {authMember && (
         <Stack className="review-form">
