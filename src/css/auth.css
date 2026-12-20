@@ -1,0 +1,115 @@
+/* ===== Login / Signup oynasi ===== */
+.auth-paper {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 780px;
+  max-width: 94vw !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+
+.auth-side {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 46%;
+  min-height: 480px;
+  background-position: center;
+  background-size: cover;
+}
+
+.auth-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(31, 111, 178, 0.1) 30%, rgba(22, 88, 143, 0.85) 100%);
+}
+
+.auth-side-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  color: #ffffff;
+}
+
+.auth-side-text b {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.auth-side-text span {
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.auth-form {
+  position: relative;
+  flex: 1;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 34px;
+}
+
+.auth-close {
+  position: absolute !important;
+  right: 12px;
+  top: 12px;
+}
+
+.auth-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.auth-tabs {
+  min-height: 42px !important;
+  margin-bottom: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f4f9fd;
+}
+
+.auth-tabs .MuiTabs-indicator {
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(31, 111, 178, 0.15);
+}
+
+.auth-tabs .MuiTab-root {
+  z-index: 1;
+  min-height: 34px;
+  font-weight: 600;
+}
+
+.auth-button {
+  border-radius: 999px !important;
+  padding: 10px 0 !important;
+  box-shadow: 0 10px 24px rgba(31, 111, 178, 0.25) !important;
+}
+
+.auth-switch {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .auth-side {
+    display: none;
+  }
+}

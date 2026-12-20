@@ -1,14 +1,29 @@
 import React, { useState } from "react";
-import { Badge, Box, Button, IconButton, Menu, Stack } from "@mui/material";
+import { useHistory } from "react-router-dom";
+import {
+  Badge,
+  Box,
+  Button,
+  Drawer,
+  IconButton,
+  LinearProgress,
+  Stack,
+} from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import CloseIcon from "@mui/icons-material/Close";
+import RemoveIcon from "@mui/icons-material/Remove";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveShoppingCartOutlinedIcon from "@mui/icons-material/RemoveShoppingCartOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import { AnimatePresence, motion } from "framer-motion";
 import { CartItem } from "../../../lib/types/search";
 import { Messages, serverApi } from "../../../lib/config";
-import { useHistory } from "react-router-dom";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
+
+const FREE_DELIVERY_FROM = 100;
 
 interface BasketProps {
   cartItems: CartItem[];
@@ -22,28 +37,21 @@ export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const history = useHistory();
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const [open, setOpen] = useState<boolean>(false);
 
   const itemsPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,
     0
   );
-  const deliveryPrice: number = itemsPrice < 100 ? 5 : 0;
+  const deliveryPrice: number = itemsPrice < FREE_DELIVERY_FROM ? 5 : 0;
   const totalPrice: number = itemsPrice + deliveryPrice;
   const count: number = cartItems.reduce((a, c) => a + c.quantity, 0);
+  const progress = Math.min((itemsPrice / FREE_DELIVERY_FROM) * 100, 100);
 
   /** HANDLERS **/
-  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
   const proceedOrderHandler = async () => {
     try {
-      handleClose();
+      setOpen(false);
       if (!authMember) throw new Error(Messages.error2);
 
       const order = new OrderService();
@@ -59,94 +67,136 @@ export default function Basket(props: BasketProps) {
   };
 
   return (
-    <Box className="hover-line">
-      <IconButton
-        aria-label="cart"
-        aria-controls={open ? "basket-menu" : undefined}
-        aria-haspopup="true"
-        onClick={handleClick}
-      >
+    <>
+      <IconButton aria-label="cart" onClick={() => setOpen(true)}>
         <Badge badgeContent={count} color="primary">
           <ShoppingCartOutlinedIcon className="cart-icon" />
         </Badge>
       </IconButton>
-      <Menu
-        anchorEl={anchorEl}
-        id="basket-menu"
+
+      <Drawer
+        anchor="right"
         open={open}
-        onClose={handleClose}
-        PaperProps={{ className: "basket-paper" }}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        onClose={() => setOpen(false)}
+        PaperProps={{ className: "basket-drawer" }}
       >
-        <Stack className="basket-frame">
-          <Box className="basket-top">
-            {cartItems.length === 0 ? (
-              <Box className="basket-title">Cart is empty!</Box>
-            ) : (
-              <Stack className="basket-head">
-                <Box className="basket-title">Cart products</Box>
-                <IconButton size="small" onClick={() => onDeleteAll()}>
-                  <DeleteOutlineIcon />
-                </IconButton>
-              </Stack>
+        <Stack className="basket-head">
+          <Box className="basket-title">
+            Your cart <span>({count})</span>
+          </Box>
+          <Stack className="basket-head-actions">
+            {cartItems.length !== 0 && (
+              <IconButton size="small" onClick={onDeleteAll} title="Clear cart">
+                <DeleteOutlineIcon />
+              </IconButton>
             )}
-          </Box>
-
-          <Box className="orders-main-wrapper">
-            {cartItems.map((item: CartItem) => {
-              const imagePath = item.image
-                ? `${serverApi}/${item.image}`
-                : "/img/part-placeholder.svg";
-              return (
-                <Box className="basket-info-box" key={item._id}>
-                  <img src={imagePath} className="product-img" alt="" />
-                  <Box className="basket-item">
-                    <span className="product-name">{item.name}</span>
-                    <p className="product-price">
-                      ${item.price} x {item.quantity}
-                    </p>
-                  </Box>
-                  <Stack className="col-2">
-                    <button className="remove" onClick={() => onRemove(item)}>
-                      -
-                    </button>
-                    <span>{item.quantity}</span>
-                    <button className="add" onClick={() => onAdd({ ...item, quantity: 1 })}>
-                      +
-                    </button>
-                  </Stack>
-                  <IconButton
-                    size="small"
-                    className="cancel-btn"
-                    onClick={() => onDelete(item)}
-                  >
-                    <CloseIcon fontSize="small" />
-                  </IconButton>
-                </Box>
-              );
-            })}
-          </Box>
-
-          {cartItems.length !== 0 ? (
-            <Box className="basket-bottom">
-              <span className="price">
-                Total: ${totalPrice} ({itemsPrice} + {deliveryPrice})
-              </span>
-              <Button variant="contained" onClick={proceedOrderHandler}>
-                Order
-              </Button>
-            </Box>
-          ) : (
-            <Box className="basket-bottom">
-              <span className="price">Total: $0</span>
-              <Button variant="contained" disabled>
-                Order
-              </Button>
-            </Box>
-          )}
+            <IconButton size="small" onClick={() => setOpen(false)}>
+              <CloseIcon />
+            </IconButton>
+          </Stack>
         </Stack>
-      </Menu>
-    </Box>
+
+        {cartItems.length === 0 ? (
+          <Stack className="basket-empty">
+            <RemoveShoppingCartOutlinedIcon />
+            <Box className="empty-title">Cart is empty!</Box>
+            <Box className="empty-text">Add some parts for your car.</Box>
+            <Button
+              variant="contained"
+              onClick={() => {
+                setOpen(false);
+                history.push("/products");
+              }}
+            >
+              Browse parts
+            </Button>
+          </Stack>
+        ) : (
+          <>
+            <Box className="delivery-progress">
+              <Box className="delivery-progress-text">
+                <LocalShippingOutlinedIcon fontSize="small" />
+                {itemsPrice >= FREE_DELIVERY_FROM
+                  ? "You get free delivery!"
+                  : `Add $${FREE_DELIVERY_FROM - itemsPrice} more for free delivery`}
+              </Box>
+              <LinearProgress variant="determinate" value={progress} />
+            </Box>
+
+            <Box className="basket-items">
+              <AnimatePresence initial={false}>
+                {cartItems.map((item: CartItem) => {
+                  const imagePath = item.image
+                    ? `${serverApi}/${item.image}`
+                    : "/img/part-placeholder.svg";
+                  return (
+                    <motion.div
+                      key={item._id}
+                      className="basket-item"
+                      layout
+                      initial={{ opacity: 0, x: 40 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 40 }}
+                    >
+                      <img src={imagePath} className="basket-img" alt="" />
+                      <Box className="basket-item-info">
+                        <Box className="basket-item-name">{item.name}</Box>
+                        <Box className="basket-item-price">${item.price}</Box>
+                        <Stack className="basket-qty">
+                          <IconButton size="small" onClick={() => onRemove(item)}>
+                            <RemoveIcon fontSize="small" />
+                          </IconButton>
+                          <span>{item.quantity}</span>
+                          <IconButton
+                            size="small"
+                            onClick={() => onAdd({ ...item, quantity: 1 })}
+                          >
+                            <AddIcon fontSize="small" />
+                          </IconButton>
+                        </Stack>
+                      </Box>
+                      <Stack className="basket-item-right">
+                        <IconButton
+                          size="small"
+                          className="cancel-btn"
+                          onClick={() => onDelete(item)}
+                        >
+                          <CloseIcon fontSize="small" />
+                        </IconButton>
+                        <b>${item.price * item.quantity}</b>
+                      </Stack>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </Box>
+
+            <Box className="basket-summary">
+              <Stack className="summary-row">
+                <span>Products</span>
+                <span>${itemsPrice}</span>
+              </Stack>
+              <Stack className="summary-row">
+                <span>Delivery</span>
+                <span>{deliveryPrice ? `$${deliveryPrice}` : "Free"}</span>
+              </Stack>
+              <Stack className="summary-row total">
+                <span>Total</span>
+                <span>${totalPrice}</span>
+              </Stack>
+              <Button
+                variant="contained"
+                size="large"
+                fullWidth
+                className="order-now"
+                onClick={proceedOrderHandler}
+              >
+                Order now
+              </Button>
+            </Box>
+          </>
+        )}
+      </Drawer>
+    </>
   );
 }

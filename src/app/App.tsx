@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Route, Switch, useLocation } from "react-router-dom";
+import { Alert, Snackbar } from "@mui/material";
+import { CartItem } from "../lib/types/search";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
@@ -25,6 +27,7 @@ function App() {
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [addedName, setAddedName] = useState<string>("");
 
   useEffect(() => {
     if (!authMember) return;
@@ -43,6 +46,11 @@ function App() {
   }, []);
 
   /** HANDLERS **/
+  const addToCartHandler = (item: CartItem) => {
+    onAdd(item);
+    setAddedName(`${item.quantity} x ${item.name}`);
+  };
+
   const handleSignupClose = () => setSignupOpen(false);
   const handleLoginClose = () => setLoginOpen(false);
 
@@ -96,7 +104,7 @@ function App() {
       )}
       <Switch>
         <Route path="/products">
-          <ProductsPage onAdd={onAdd} />
+          <ProductsPage onAdd={addToCartHandler} />
         </Route>
         <Route path="/orders">
           <OrdersPage />
@@ -108,10 +116,25 @@ function App() {
           <HelpPage />
         </Route>
         <Route path="/">
-          <HomePage onAdd={onAdd} />
+          <HomePage onAdd={addToCartHandler} />
         </Route>
       </Switch>
       <Footer />
+      <Snackbar
+        open={addedName !== ""}
+        autoHideDuration={2200}
+        onClose={() => setAddedName("")}
+        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+      >
+        <Alert
+          severity="success"
+          variant="filled"
+          onClose={() => setAddedName("")}
+          sx={{ borderRadius: "12px" }}
+        >
+          Added to cart: {addedName}
+        </Alert>
+      </Snackbar>
       <AuthenticationModal
         signupOpen={signupOpen}
         loginOpen={loginOpen}
