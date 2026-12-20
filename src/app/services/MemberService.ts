@@ -1,6 +1,6 @@
 import axios from "axios";
 import { serverApi } from "../../lib/config";
-import { Member } from "../../lib/types/member";
+import { LoginInput, Member, MemberInput } from "../../lib/types/member";
 
 class MemberService {
   private readonly path: string;
@@ -27,6 +27,59 @@ class MemberService {
       return result.data;
     } catch (err) {
       console.log("Error, getStore:", err);
+      throw err;
+    }
+  }
+
+  public async signup(input: MemberInput): Promise<Member> {
+    try {
+      const url = this.path + "/member/signup";
+      const result = await axios.post(url, input, { withCredentials: true });
+
+      const member: Member = result.data.member;
+      localStorage.setItem("memberData", JSON.stringify(member));
+      return member;
+    } catch (err) {
+      console.log("Error, signup:", err);
+      throw err;
+    }
+  }
+
+  public async login(input: LoginInput): Promise<Member> {
+    try {
+      const url = this.path + "/member/login";
+      const result = await axios.post(url, input, { withCredentials: true });
+
+      const member: Member = result.data.member;
+      localStorage.setItem("memberData", JSON.stringify(member));
+      return member;
+    } catch (err) {
+      console.log("Error, login:", err);
+      throw err;
+    }
+  }
+
+  public async logout(): Promise<void> {
+    try {
+      const url = this.path + "/member/logout";
+      await axios.post(url, {}, { withCredentials: true });
+      localStorage.removeItem("memberData");
+    } catch (err) {
+      console.log("Error, logout:", err);
+      throw err;
+    }
+  }
+
+  public async getMemberDetail(): Promise<Member> {
+    try {
+      const url = this.path + "/member/detail";
+      const result = await axios.get(url, { withCredentials: true });
+
+      const member: Member = result.data.member;
+      localStorage.setItem("memberData", JSON.stringify(member));
+      return member;
+    } catch (err) {
+      console.log("Error, getMemberDetail:", err);
       throw err;
     }
   }
