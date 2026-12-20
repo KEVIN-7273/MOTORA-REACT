@@ -36,7 +36,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     onRemove,
     onDelete,
     onDeleteAll,
-    setSignupOpen,
     setLoginOpen,
     anchorEl,
     handleLogoutClick,
@@ -110,7 +109,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                     : "/icons/default-user.svg"
                 }
                 alt="user"
-                aria-haspopup="true"
                 onClick={handleLogoutClick}
               />
             )}

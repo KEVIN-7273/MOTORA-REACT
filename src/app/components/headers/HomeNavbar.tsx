@@ -110,7 +110,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     : "/icons/default-user.svg"
                 }
                 alt="user"
-                aria-haspopup="true"
                 onClick={handleLogoutClick}
               />
             )}

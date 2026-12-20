@@ -42,13 +42,17 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { store } = useSelector(storeRetriever);
   const [imageIndex, setImageIndex] = useState<number>(0);
 
-  useEffect(() => {
-    setImageIndex(0);
+  const getProductHandler = () => {
     const product = new ProductService();
     product
       .getProduct(productId)
       .then((data) => setChosenProduct(data))
       .catch((err) => console.log(err));
+  };
+
+  useEffect(() => {
+    setImageIndex(0);
+    getProductHandler();
 
     const member = new MemberService();
     member
@@ -183,7 +187,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
           </Stack>
         </Stack>
 
-        <Reviews />
+        <Reviews productId={productId} reloadProduct={getProductHandler} />
       </Container>
     </div>
   );

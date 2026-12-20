@@ -1,30 +1,135 @@
-import React from "react";
-import { Box, Rating, Stack } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Box, Button, Rating, Stack } from "@mui/material";
+import { Review, ReviewInquiry } from "../../../lib/types/review";
+import { Messages, serverApi } from "../../../lib/config";
+import {
+  sweetErrorHandling,
+  sweetTopSmallSuccessAlert,
+} from "../../../lib/sweetAlert";
+import { useGlobals } from "../../hooks/useGlobals";
+import ReviewService from "../../services/ReviewService";
 
-const reviews = [
-  { nick: "minsu", rating: 5, content: "Perfect fit for my Sonata. Very quiet.", date: "2026-12-10" },
-  { nick: "jihoon", rating: 4, content: "Good quality, fast delivery.", date: "2026-12-08" },
-];
+interface ReviewsProps {
+  productId: string;
+  reloadProduct: () => void;
+}
 
-export default function Reviews() {
+export default function Reviews(props: ReviewsProps) {
+  const { productId, reloadProduct } = props;
+  const { authMember } = useGlobals();
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewInquiry, setReviewInquiry] = useState<ReviewInquiry>({
+    productId: productId,
+    page: 1,
+    limit: 5,
+  });
+  const [rebuild, setRebuild] = useState<Date>(new Date());
+  const [reviewRating, setReviewRating] = useState<number | null>(5);
+  const [reviewContent, setReviewContent] = useState<string>("");
+
+  useEffect(() => {
+    const review = new ReviewService();
+    review
+      .getReviews(reviewInquiry)
+      .then((data) => setReviews(data))
+      .catch((err) => console.log(err));
+  }, [reviewInquiry, rebuild]);
+
+  /** HANDLERS **/
+  const moreReviewsHandler = () => {
+    setReviewInquiry({ ...reviewInquiry, limit: reviewInquiry.limit + 5 });
+  };
+
+  const createReviewHandler = async () => {
+    try {
+      if (!authMember) throw new Error(Messages.error2);
+      if (!reviewRating) throw new Error(Messages.error3);
+
+      const review = new ReviewService();
+      await review.createReview({
+        productId: productId,
+        reviewRating: reviewRating,
+        reviewContent: reviewContent,
+      });
+
+      setReviewContent("");
+      setReviewRating(5);
+      setRebuild(new Date());
+      reloadProduct();
+      sweetTopSmallSuccessAlert("Thank you for your review!", 1500);
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+
   return (
     <Stack className="reviews-frame">
       <Box className="category-title">Reviews</Box>
-      <Stack className="review-list">
-        {reviews.map((review) => (
-          <Stack key={review.nick} className="review-box">
-            <Stack className="review-head">
-              <img src="/icons/default-user.svg" alt={review.nick} />
-              <Box>
-                <Box className="review-nick">{review.nick}</Box>
-                <Box className="review-date">{review.date}</Box>
-              </Box>
-              <Rating value={review.rating} size="small" readOnly />
-            </Stack>
-            <Box className="review-content">{review.content}</Box>
+
+      {authMember && (
+        <Stack className="review-form">
+          <Stack className="review-form-head">
+            <span>Your rating</span>
+            <Rating
+              value={reviewRating}
+              onChange={(e, value) => setReviewRating(value)}
+            />
           </Stack>
-        ))}
+          <textarea
+            className="spec-textarea"
+            placeholder="Write about this part..."
+            maxLength={1000}
+            value={reviewContent}
+            onChange={(e) => setReviewContent(e.target.value)}
+          />
+          <Box className="review-form-bottom">
+            <span>Only customers who received this part can write a review.</span>
+            <Button variant="contained" onClick={createReviewHandler}>
+              Send review
+            </Button>
+          </Box>
+        </Stack>
+      )}
+
+      <Stack className="review-list">
+        {reviews.length !== 0 ? (
+          reviews.map((review: Review) => {
+            const imagePath = review.memberData?.memberImage
+              ? `${serverApi}/${review.memberData.memberImage}`
+              : "/icons/default-user.svg";
+            return (
+              <Stack key={review._id} className="review-box">
+                <Stack className="review-head">
+                  <img src={imagePath} alt="" />
+                  <Box>
+                    <Box className="review-nick">
+                      {review.memberData?.memberNick ?? "Deleted user"}
+                    </Box>
+                    <Box className="review-date">
+                      {new Date(review.createdAt).toLocaleDateString()}
+                    </Box>
+                  </Box>
+                  <Rating value={review.reviewRating} size="small" readOnly />
+                </Stack>
+                {review.reviewContent && (
+                  <Box className="review-content">{review.reviewContent}</Box>
+                )}
+              </Stack>
+            );
+          })
+        ) : (
+          <Box className="no-data">No reviews yet!</Box>
+        )}
       </Stack>
+
+      {reviews.length === reviewInquiry.limit && (
+        <Box className="more-reviews">
+          <Button variant="outlined" onClick={moreReviewsHandler}>
+            More reviews
+          </Button>
+        </Box>
+      )}
     </Stack>
   );
 }
