@@ -1,0 +1,348 @@
+/* ===== Bosh sahifa ===== */
+.homepage {
+  padding-bottom: 20px;
+}
+
+.category-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.section-head {
+  margin-bottom: 22px;
+}
+
+.section-sub {
+  color: var(--muted);
+}
+
+/* ===== Mashina tanlash ===== */
+.car-selector-frame {
+  margin-top: -40px;
+  position: relative;
+}
+
+.car-selector {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px rgba(31, 111, 178, 0.1);
+}
+
+.selector-title {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 14px;
+}
+
+.selector-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.selector-head {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.selector-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.selector-inputs {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+}
+
+.selector-inputs .MuiTextField-root {
+  width: 150px;
+}
+
+.selector-button {
+  border-radius: 999px !important;
+  padding: 8px 24px !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+/* ===== Kategoriyalar ===== */
+.categories-frame {
+  padding-top: 60px;
+}
+
+.categories {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.category-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.category-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  box-shadow: 0 10px 24px rgba(31, 111, 178, 0.1);
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.category-name {
+  font-weight: 600;
+}
+
+/* ===== Product kartochkasi ===== */
+.popular-parts-frame,
+.new-parts-frame,
+.top-customers-frame {
+  padding-top: 60px;
+}
+
+.cards-frame {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(31, 111, 178, 0.12);
+}
+
+.card-image {
+  position: relative;
+  height: 190px;
+  background: #eef6fc;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.card-body {
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.card-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-meta {
+  flex-direction: row !important;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.card-meta svg {
+  font-size: 17px;
+}
+
+.card-meta .star {
+  color: #f5b301;
+}
+
+.card-bottom {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.card-price {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card-cart {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+}
+
+.card-cart:hover {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+/* ===== Do'kon haqida ===== */
+.store-info-frame {
+  padding-top: 60px;
+}
+
+.info-boxes {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #e4f0fa 0%, #f4f9fd 100%);
+  border: 1px solid var(--accent-line);
+}
+
+.info-box {
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--accent);
+}
+
+.info-title {
+  font-weight: 600;
+}
+
+.info-text {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== Top mijozlar ===== */
+.customers {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.customer-box {
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.customer-box img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.customer-rank {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.customer-nick {
+  font-weight: 600;
+}
+
+.customer-points {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.no-data {
+  padding: 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px dashed var(--accent-line);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .car-selector,
+  .selector-inputs {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .selector-inputs .MuiTextField-root {
+    width: 100%;
+  }
+
+  .categories,
+  .cards-frame,
+  .info-boxes,
+  .customers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

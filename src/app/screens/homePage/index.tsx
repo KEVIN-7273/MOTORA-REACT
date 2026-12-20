@@ -1,13 +1,21 @@
 import React from "react";
-import { Container } from "@mui/material";
+import CarSelector from "./CarSelector";
+import Categories from "./Categories";
+import PopularParts from "./PopularParts";
+import NewParts from "./NewParts";
+import StoreInfo from "./StoreInfo";
+import TopCustomers from "./TopCustomers";
+import "../../../css/home.css";
 
 export default function HomePage() {
   return (
-    <div className="page">
-      <Container>
-        <h1 className="page-title">Home</h1>
-        <p className="page-subtitle">Spare parts for Korean cars</p>
-      </Container>
+    <div className="homepage">
+      <CarSelector />
+      <Categories />
+      <PopularParts />
+      <StoreInfo />
+      <NewParts />
+      <TopCustomers />
     </div>
   );
 }
