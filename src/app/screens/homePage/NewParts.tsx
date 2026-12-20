@@ -1,15 +1,19 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 import { Box, Container, Stack } from "@mui/material";
 import ProductCard from "../../components/productCard";
+import { retrieveNewParts } from "./selector";
+import { Product } from "../../../lib/types/product";
 
-const newParts = [
-  { name: "Air filter", brand: "Mobis", partNumber: "28113-L1000", price: 15, views: 12, rating: 0, category: "FILTER" },
-  { name: "Shock absorber", brand: "Mando", partNumber: "54651-L1000", price: 89, views: 8, rating: 0, category: "SUSPENSION" },
-  { name: "Engine oil 5W-30", brand: "Kixx", partNumber: "G1-4L", price: 32, views: 5, rating: 0, category: "OIL_FLUID" },
-  { name: "Headlight bulb H7", brand: "Philips", partNumber: "12972PR", price: 14, views: 3, rating: 0, category: "ELECTRICAL" },
-];
+/** REDUX SLICE & SELECTOR **/
+const newPartsRetriever = createSelector(retrieveNewParts, (newParts) => ({
+  newParts,
+}));
 
 export default function NewParts() {
+  const { newParts } = useSelector(newPartsRetriever);
+
   return (
     <div className="new-parts-frame">
       <Container>
@@ -18,13 +22,13 @@ export default function NewParts() {
           <Box className="section-sub">Fresh parts in our store</Box>
         </Stack>
         <Stack className="cards-frame">
-          {newParts.map((part) => (
-            <ProductCard
-              key={part.partNumber}
-              {...part}
-              image="/img/part-placeholder.svg"
-            />
-          ))}
+          {newParts.length !== 0 ? (
+            newParts.map((product: Product) => (
+              <ProductCard key={product._id} product={product} />
+            ))
+          ) : (
+            <Box className="no-data">New parts are not available!</Box>
+          )}
         </Stack>
       </Container>
     </div>

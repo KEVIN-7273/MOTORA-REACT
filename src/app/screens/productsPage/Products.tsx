@@ -12,6 +12,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
 import ProductCard from "../../components/productCard";
 import { ProductCategory } from "../../../lib/enums/product.enum";
+import { Product } from "../../../lib/types/product";
 
 const parts = [
   { name: "Front brake pads", brand: "Mobis", partNumber: "58101-L1A00", price: 42, views: 120, rating: 4.8, category: "BRAKE" },
@@ -88,8 +89,19 @@ export default function Products() {
           {parts.map((part) => (
             <ProductCard
               key={part.partNumber}
-              {...part}
-              image="/img/part-placeholder.svg"
+              product={
+                {
+                  _id: part.partNumber,
+                  productName: part.name,
+                  productBrand: part.brand,
+                  productPartNumber: part.partNumber,
+                  productPrice: part.price,
+                  productViews: part.views,
+                  productRating: part.rating,
+                  productCategory: part.category,
+                  productImages: [],
+                } as unknown as Product
+              }
             />
           ))}
         </Stack>

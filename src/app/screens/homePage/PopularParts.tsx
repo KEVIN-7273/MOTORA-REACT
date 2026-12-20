@@ -1,15 +1,20 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { createSelector } from "@reduxjs/toolkit";
 import { Box, Container, Stack } from "@mui/material";
 import ProductCard from "../../components/productCard";
+import { retrievePopularParts } from "./selector";
+import { Product } from "../../../lib/types/product";
 
-const popularParts = [
-  { name: "Front brake pads", brand: "Mobis", partNumber: "58101-L1A00", price: 42, views: 120, rating: 4.8, category: "BRAKE" },
-  { name: "Oil filter", brand: "Mann", partNumber: "W 811/80", price: 9, views: 98, rating: 4.6, category: "FILTER" },
-  { name: "Spark plug set", brand: "NGK", partNumber: "LZKR6AI-11", price: 36, views: 87, rating: 4.7, category: "ENGINE" },
-  { name: "Wiper blades", brand: "Bosch", partNumber: "AP24U", price: 18, views: 64, rating: 4.4, category: "BODY" },
-];
+/** REDUX SLICE & SELECTOR **/
+const popularPartsRetriever = createSelector(
+  retrievePopularParts,
+  (popularParts) => ({ popularParts })
+);
 
 export default function PopularParts() {
+  const { popularParts } = useSelector(popularPartsRetriever);
+
   return (
     <div className="popular-parts-frame">
       <Container>
@@ -18,13 +23,13 @@ export default function PopularParts() {
           <Box className="section-sub">Most viewed by our customers</Box>
         </Stack>
         <Stack className="cards-frame">
-          {popularParts.map((part) => (
-            <ProductCard
-              key={part.partNumber}
-              {...part}
-              image="/img/part-placeholder.svg"
-            />
-          ))}
+          {popularParts.length !== 0 ? (
+            popularParts.map((product: Product) => (
+              <ProductCard key={product._id} product={product} />
+            ))
+          ) : (
+            <Box className="no-data">Popular parts are not available!</Box>
+          )}
         </Stack>
       </Container>
     </div>
