@@ -5,14 +5,16 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { Product } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
 import { serverApi } from "../../../lib/config";
 
 interface ProductCardProps {
   product: Product;
+  onAdd?: (item: CartItem) => void;
 }
 
 export default function ProductCard(props: ProductCardProps) {
-  const { product } = props;
+  const { product, onAdd } = props;
   const history = useHistory();
 
   const imagePath = product.productImages[0]
@@ -46,13 +48,25 @@ export default function ProductCard(props: ProductCardProps) {
         </Stack>
         <Stack className="card-bottom">
           <Box className="card-price">${product.productPrice}</Box>
-          <IconButton
-            className="card-cart"
-            aria-label="add to cart"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ShoppingCartOutlinedIcon />
-          </IconButton>
+          {onAdd && (
+            <IconButton
+              className="card-cart"
+              aria-label="add to cart"
+              disabled={product.productLeftCount === 0}
+              onClick={(e) => {
+                e.stopPropagation();
+                onAdd({
+                  _id: product._id,
+                  quantity: 1,
+                  name: product.productName,
+                  price: product.productPrice,
+                  image: product.productImages[0],
+                });
+              }}
+            >
+              <ShoppingCartOutlinedIcon />
+            </IconButton>
+          )}
         </Stack>
       </Stack>
     </Stack>

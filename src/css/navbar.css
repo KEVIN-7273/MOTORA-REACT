@@ -193,6 +193,75 @@
   font-weight: 600;
 }
 
+.basket-head {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orders-main-wrapper {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.basket-info-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.basket-info-box .product-img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #eef6fc;
+  object-fit: cover;
+}
+
+.basket-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.basket-item .product-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basket-item .product-price {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.basket-info-box .col-2 {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.basket-info-box .col-2 button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.basket-info-box .cancel-btn {
+  color: var(--muted);
+}
+
 /* ===== Kichik ekranlar ===== */
 @media (max-width: 900px) {
   .links {

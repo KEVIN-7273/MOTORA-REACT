@@ -1,8 +1,12 @@
-import React from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector, Dispatch } from "@reduxjs/toolkit";
+import { useHistory, useLocation } from "react-router-dom";
 import {
   Box,
   Button,
   Container,
+  IconButton,
   InputAdornment,
   Pagination,
   Stack,
@@ -11,17 +15,22 @@ import {
 import SearchIcon from "@mui/icons-material/Search";
 import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
 import ProductCard from "../../components/productCard";
+import { setProducts } from "./slice";
+import { retrieveProducts } from "./selector";
 import { ProductCategory } from "../../../lib/enums/product.enum";
-import { Product } from "../../../lib/types/product";
+import { Product, ProductInquiry } from "../../../lib/types/product";
+import { Vehicle } from "../../../lib/types/vehicle";
+import { CartItem } from "../../../lib/types/search";
+import ProductService from "../../services/ProductService";
 
-const parts = [
-  { name: "Front brake pads", brand: "Mobis", partNumber: "58101-L1A00", price: 42, views: 120, rating: 4.8, category: "BRAKE" },
-  { name: "Oil filter", brand: "Mann", partNumber: "W 811/80", price: 9, views: 98, rating: 4.6, category: "FILTER" },
-  { name: "Spark plug set", brand: "NGK", partNumber: "LZKR6AI-11", price: 36, views: 87, rating: 4.7, category: "ENGINE" },
-  { name: "Wiper blades", brand: "Bosch", partNumber: "AP24U", price: 18, views: 64, rating: 4.4, category: "BODY" },
-  { name: "Air filter", brand: "Mobis", partNumber: "28113-L1000", price: 15, views: 12, rating: 0, category: "FILTER" },
-  { name: "Shock absorber", brand: "Mando", partNumber: "54651-L1000", price: 89, views: 8, rating: 0, category: "SUSPENSION" },
-];
+/** REDUX SLICE & SELECTOR **/
+const actionDispatch = (dispatch: Dispatch) => ({
+  setProducts: (data: Product[]) => dispatch(setProducts(data)),
+});
+
+const productsRetriever = createSelector(retrieveProducts, (products) => ({
+  products,
+}));
 
 const sorts = [
   { value: "createdAt", label: "New" },
@@ -30,7 +39,91 @@ const sorts = [
   { value: "productRating", label: "Rating" },
 ];
 
-export default function Products() {
+interface ProductsProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function Products(props: ProductsProps) {
+  const { onAdd } = props;
+  const { setProducts } = actionDispatch(useDispatch());
+  const { products } = useSelector(productsRetriever);
+  const history = useHistory();
+  const location = useLocation();
+
+  const query = new URLSearchParams(location.search);
+  const categoryParam = query.get("category") as ProductCategory | null;
+  const vehicleParam = query.get("vehicleId");
+
+  const carJson: string | null = localStorage.getItem("myCar");
+  const myCar: Vehicle | null = carJson ? JSON.parse(carJson) : null;
+
+  const [productSearch, setProductSearch] = useState<ProductInquiry>({
+    page: 1,
+    limit: 8,
+    order: "createdAt",
+    productCategory: categoryParam ?? undefined,
+    vehicleId: vehicleParam ?? undefined,
+    search: "",
+  });
+  const [searchText, setSearchText] = useState<string>("");
+
+  useEffect(() => {
+    setProductSearch((prev) => {
+      const category = categoryParam ?? undefined;
+      const vehicleId = vehicleParam ?? undefined;
+      if (prev.productCategory === category && prev.vehicleId === vehicleId)
+        return prev;
+      return { ...prev, page: 1, productCategory: category, vehicleId };
+    });
+  }, [categoryParam, vehicleParam]);
+
+  useEffect(() => {
+    const product = new ProductService();
+    product
+      .getProducts(productSearch)
+      .then((data) => setProducts(data))
+      .catch((err) => console.log(err));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productSearch]);
+
+  useEffect(() => {
+    if (searchText === "" && productSearch.search !== "") {
+      setProductSearch({ ...productSearch, page: 1, search: "" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchText]);
+
+  /** HANDLERS **/
+  const changeUrl = (category?: ProductCategory, vehicleId?: string) => {
+    const params = new URLSearchParams();
+    if (category) params.set("category", category);
+    if (vehicleId) params.set("vehicleId", vehicleId);
+    const text = params.toString();
+    history.push(text ? `/products?${text}` : "/products");
+  };
+
+  const searchCategoryHandler = (category?: ProductCategory) => {
+    changeUrl(category, productSearch.vehicleId);
+  };
+
+  const clearCarHandler = () => {
+    changeUrl(productSearch.productCategory, undefined);
+  };
+
+  const searchOrderHandler = (order: string) => {
+    setProductSearch({ ...productSearch, page: 1, order: order });
+  };
+
+  const searchProductHandler = () => {
+    setProductSearch({ ...productSearch, page: 1, search: searchText });
+  };
+
+  const paginationHandler = (e: ChangeEvent<any>, value: number) => {
+    setProductSearch({ ...productSearch, page: value });
+  };
+
+  const showCar = myCar && myCar._id === productSearch.vehicleId;
+
   return (
     <div className="products">
       <Container>
@@ -45,10 +138,17 @@ export default function Products() {
             size="small"
             className="search-input"
             placeholder="Name, brand or part number"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") searchProductHandler();
+            }}
             InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon />
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton size="small" onClick={searchProductHandler}>
+                    <SearchIcon />
+                  </IconButton>
                 </InputAdornment>
               ),
             }}
@@ -57,17 +157,48 @@ export default function Products() {
 
         <Stack className="my-car-bar">
           <DirectionsCarOutlinedIcon />
-          <span>Showing parts for all cars.</span>
-          <Button size="small">Choose my car</Button>
+          {showCar ? (
+            <>
+              <span>
+                Showing parts for{" "}
+                <b>
+                  {myCar.vehicleBrand} {myCar.vehicleModel} {myCar.vehicleYear}
+                </b>
+              </span>
+              <Button size="small" onClick={clearCarHandler}>
+                Show all cars
+              </Button>
+            </>
+          ) : (
+            <>
+              <span>Showing parts for all cars.</span>
+              <Button size="small" onClick={() => history.push("/")}>
+                Choose my car
+              </Button>
+            </>
+          )}
         </Stack>
 
         <Stack className="filter-bar">
           <Stack className="category-chips">
-            <Button variant="contained" className="chip">
+            <Button
+              variant={!productSearch.productCategory ? "contained" : "outlined"}
+              className="chip"
+              onClick={() => searchCategoryHandler(undefined)}
+            >
               All
             </Button>
             {Object.values(ProductCategory).map((category) => (
-              <Button key={category} variant="outlined" className="chip">
+              <Button
+                key={category}
+                variant={
+                  productSearch.productCategory === category
+                    ? "contained"
+                    : "outlined"
+                }
+                className="chip"
+                onClick={() => searchCategoryHandler(category)}
+              >
                 {category.replace("_", " & ")}
               </Button>
             ))}
@@ -77,7 +208,8 @@ export default function Products() {
               <Button
                 key={sort.value}
                 size="small"
-                variant={sort.value === "createdAt" ? "contained" : "text"}
+                variant={productSearch.order === sort.value ? "contained" : "text"}
+                onClick={() => searchOrderHandler(sort.value)}
               >
                 {sort.label}
               </Button>
@@ -86,28 +218,27 @@ export default function Products() {
         </Stack>
 
         <Stack className="cards-frame">
-          {parts.map((part) => (
-            <ProductCard
-              key={part.partNumber}
-              product={
-                {
-                  _id: part.partNumber,
-                  productName: part.name,
-                  productBrand: part.brand,
-                  productPartNumber: part.partNumber,
-                  productPrice: part.price,
-                  productViews: part.views,
-                  productRating: part.rating,
-                  productCategory: part.category,
-                  productImages: [],
-                } as unknown as Product
-              }
-            />
-          ))}
+          {products.length !== 0 ? (
+            products.map((product: Product) => (
+              <ProductCard key={product._id} product={product} onAdd={onAdd} />
+            ))
+          ) : (
+            <Box className="no-data">Parts are not available!</Box>
+          )}
         </Stack>
 
         <Stack className="pagination-section">
-          <Pagination count={3} page={1} color="primary" shape="rounded" />
+          <Pagination
+            count={
+              products.length === productSearch.limit
+                ? productSearch.page + 1
+                : productSearch.page
+            }
+            page={productSearch.page}
+            onChange={paginationHandler}
+            color="primary"
+            shape="rounded"
+          />
         </Stack>
       </Container>
     </div>

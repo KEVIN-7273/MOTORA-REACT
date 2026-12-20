@@ -291,3 +291,30 @@
     width: 100%;
   }
 }
+
+/* Do'kon haqida kichik blok */
+.store-box {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.store-box img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.store-name {
+  font-weight: 600;
+}
+
+.store-phone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}

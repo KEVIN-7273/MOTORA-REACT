@@ -1,10 +1,63 @@
-import React from "react";
-import { Box, Button, Container, MenuItem, Stack, TextField } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useHistory } from "react-router-dom";
+import {
+  Box,
+  Button,
+  Container,
+  MenuItem,
+  Stack,
+  TextField,
+} from "@mui/material";
 import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
-
-const brands = ["Hyundai", "Kia", "Genesis", "KGM"];
+import { Vehicle } from "../../../lib/types/vehicle";
+import VehicleService from "../../services/VehicleService";
 
 export default function CarSelector() {
+  const history = useHistory();
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [brand, setBrand] = useState<string>("");
+  const [model, setModel] = useState<string>("");
+  const [vehicleId, setVehicleId] = useState<string>("");
+
+  useEffect(() => {
+    const vehicle = new VehicleService();
+    vehicle
+      .getVehicles()
+      .then((data) => setVehicles(data))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const brands = Array.from(new Set(vehicles.map((ele) => ele.vehicleBrand)));
+  const models = Array.from(
+    new Set(
+      vehicles
+        .filter((ele) => ele.vehicleBrand === brand)
+        .map((ele) => ele.vehicleModel)
+    )
+  );
+  const years = vehicles.filter(
+    (ele) => ele.vehicleBrand === brand && ele.vehicleModel === model
+  );
+
+  /** HANDLERS **/
+  const brandHandler = (value: string) => {
+    setBrand(value);
+    setModel("");
+    setVehicleId("");
+  };
+
+  const modelHandler = (value: string) => {
+    setModel(value);
+    setVehicleId("");
+  };
+
+  const showPartsHandler = () => {
+    const myCar = vehicles.find((ele) => ele._id === vehicleId);
+    if (!myCar) return;
+    localStorage.setItem("myCar", JSON.stringify(myCar));
+    history.push(`/products?vehicleId=${myCar._id}`);
+  };
+
   return (
     <div className="car-selector-frame">
       <Container>
@@ -21,20 +74,53 @@ export default function CarSelector() {
             </Box>
           </Stack>
           <Stack className="selector-inputs">
-            <TextField select size="small" label="Brand" defaultValue="">
-              {brands.map((brand) => (
-                <MenuItem key={brand} value={brand}>
-                  {brand}
+            <TextField
+              select
+              size="small"
+              label="Brand"
+              value={brand}
+              onChange={(e) => brandHandler(e.target.value)}
+            >
+              {brands.map((ele) => (
+                <MenuItem key={ele} value={ele}>
+                  {ele}
                 </MenuItem>
               ))}
             </TextField>
-            <TextField select size="small" label="Model" defaultValue="" disabled>
-              <MenuItem value="">-</MenuItem>
+            <TextField
+              select
+              size="small"
+              label="Model"
+              value={model}
+              disabled={!brand}
+              onChange={(e) => modelHandler(e.target.value)}
+            >
+              {models.map((ele) => (
+                <MenuItem key={ele} value={ele}>
+                  {ele}
+                </MenuItem>
+              ))}
             </TextField>
-            <TextField select size="small" label="Year" defaultValue="" disabled>
-              <MenuItem value="">-</MenuItem>
+            <TextField
+              select
+              size="small"
+              label="Year"
+              value={vehicleId}
+              disabled={!model}
+              onChange={(e) => setVehicleId(e.target.value)}
+            >
+              {years.map((ele) => (
+                <MenuItem key={ele._id} value={ele._id}>
+                  {ele.vehicleYear}
+                </MenuItem>
+              ))}
             </TextField>
-            <Button variant="contained" className="selector-button">
+            <Button
+              variant="contained"
+              className="selector-button"
+              disabled={!vehicleId}
+              onClick={showPartsHandler}
+            >
               Show parts
             </Button>
           </Stack>

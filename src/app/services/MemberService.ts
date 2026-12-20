@@ -19,6 +19,17 @@ class MemberService {
       throw err;
     }
   }
+
+  public async getStore(): Promise<Member> {
+    try {
+      const url = this.path + "/member/store";
+      const result = await axios.get(url);
+      return result.data;
+    } catch (err) {
+      console.log("Error, getStore:", err);
+      throw err;
+    }
+  }
 }
 
 export default MemberService;
