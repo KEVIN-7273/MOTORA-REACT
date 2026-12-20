@@ -1,83 +1,233 @@
 /* ===== Products sahifasi ===== */
 .products,
 .chosen-product {
-  padding: 40px 0 20px;
+  padding-bottom: 30px;
 }
 
-.products-head {
+.chosen-product {
+  padding-top: 30px;
+}
+
+.products-banner {
+  padding: 34px 0 30px;
+  margin-bottom: 30px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(91, 179, 230, 0.25), transparent 40%),
+    linear-gradient(180deg, #ffffff, var(--bg));
+  border-bottom: 1px solid var(--line);
+}
+
+.products-banner .MuiBreadcrumbs-root {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.products-banner .MuiBreadcrumbs-root span {
+  color: var(--muted);
+}
+
+.products-banner .crumb-current,
+.capitalize {
+  text-transform: capitalize;
+}
+
+.products-layout {
   flex-direction: row !important;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 28px;
 }
 
-.search-input {
-  width: 340px;
-  background: #ffffff;
-  border-radius: 12px;
+/* Chap filtr paneli */
+.filters-side {
+  position: sticky;
+  top: 96px;
+  width: 270px;
+  flex-shrink: 0;
 }
 
-.my-car-bar {
-  flex-direction: row !important;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: var(--accent-light);
-  color: var(--accent);
-  font-weight: 500;
+.filters {
+  gap: 14px;
 }
 
-.my-car-bar span {
-  flex: 1;
-  color: var(--text);
-}
-
-.filter-bar {
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 20px 0 24px;
-}
-
-.category-chips {
-  flex-direction: row !important;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.category-chips .chip {
-  border-radius: 999px;
-  padding: 4px 14px;
-  box-shadow: none;
-  font-size: 13px;
-}
-
-.category-chips .MuiButton-outlined {
-  background: #ffffff;
-  border-color: var(--line);
-  color: var(--text-soft);
-}
-
-.sort-buttons {
-  flex-direction: row !important;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
+.filter-block {
+  padding: 18px;
+  border-radius: 18px;
   background: #ffffff;
   border: 1px solid var(--line);
 }
 
-.sort-buttons .MuiButton-root {
-  border-radius: 9px;
+.filter-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.filter-categories {
+  gap: 2px;
+}
+
+.filter-categories button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-categories button:hover {
+  background: #f4f9fd;
+}
+
+.filter-categories button.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.price-labels {
+  flex-direction: row !important;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reset-button {
+  border-radius: 999px !important;
+}
+
+.filters-drawer {
+  width: 300px;
+  padding: 20px 16px;
+  background: var(--bg) !important;
+}
+
+/* O'ng tomon */
+.products-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.products-toolbar {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.filters-button {
+  display: none !important;
+  border-radius: 999px !important;
+}
+
+.result-text {
+  flex: 1;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sort-select {
+  width: 170px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.products-grid > div {
+  height: 100%;
+}
+
+.products-grid.list {
+  grid-template-columns: 1fr;
+}
+
+.empty-state {
+  align-items: center;
+  gap: 10px;
+  padding: 60px 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px dashed var(--accent-line);
+  text-align: center;
+}
+
+.empty-state > svg {
+  width: 64px;
+  height: 64px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.empty-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.empty-text {
+  color: var(--muted);
+}
+
+.empty-state .MuiButton-root {
+  margin-top: 8px;
+  border-radius: 999px;
   box-shadow: none;
 }
 
 .pagination-section {
   align-items: center;
-  margin-top: 30px;
+  margin-top: 34px;
+}
+
+@media (max-width: 1100px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .filters-side {
+    display: none;
+  }
+
+  .filters-button {
+    display: inline-flex !important;
+  }
+
+  .result-text {
+    display: none;
+  }
+
+  .product-card.list {
+    flex-direction: column !important;
+  }
+
+  .product-card.list .card-image {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 560px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== Bitta product ===== */
