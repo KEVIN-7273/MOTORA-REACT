@@ -1,0 +1,31 @@
+/* ===== MOTORA: ranglar ===== */
+:root {
+  --bg: #f4f9fd;
+  --surface: #ffffff;
+  --line: #e3eaf2;
+  --text: #1e2a38;
+  --text-soft: #4a5a6c;
+  --muted: #5b6b7d;
+  --accent: #1f6fb2;
+  --accent-dark: #16588f;
+  --accent-light: #e4f0fa;
+  --accent-line: #c9ddef;
+  --sky: #5bb3e6;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
