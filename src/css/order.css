@@ -1,6 +1,6 @@
 /* ===== Orders sahifasi ===== */
 .order-page {
-  padding: 40px 0 20px;
+  padding-bottom: 30px;
 }
 
 .order-container {
@@ -15,7 +15,10 @@
 }
 
 .order-nav-frame {
-  border-bottom: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  overflow: hidden;
 }
 
 .order-nav-frame .MuiTab-root {
@@ -27,14 +30,60 @@
 }
 
 .order-main-box {
-  border-radius: 18px;
+  border-radius: 20px;
   background: #ffffff;
   border: 1px solid var(--line);
   overflow: hidden;
+  box-shadow: 0 10px 30px rgba(31, 111, 178, 0.05);
+}
+
+.order-head {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 6px;
+}
+
+.order-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.order-status {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-status.pause {
+  background: #fff4e5;
+  color: #b26a00;
+}
+
+.order-status.process {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.order-status.finish {
+  background: #eef8f1;
+  color: #2e7d4f;
+}
+
+.order-stepper {
+  padding: 14px 10px 10px;
+}
+
+.order-stepper .MuiStepLabel-label {
+  font-size: 13px;
 }
 
 .order-box-scroll {
-  padding: 10px 22px;
+  margin: 6px 22px 0;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
 }
 
 .orders-name-price {
@@ -114,6 +163,7 @@
 }
 
 .box-total .total-sum {
+  margin-left: 4px !important;
   font-family: "Space Grotesk", sans-serif;
   font-size: 18px;
   font-weight: 700;
@@ -133,11 +183,13 @@
 
 .order-date {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 /* O'ng tomon: member kartasi */
 .order-right {
+  position: sticky;
+  top: 96px;
   width: 300px;
   gap: 16px;
 }
@@ -175,6 +227,33 @@
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
+}
+
+.order-user-stats {
+  flex-direction: row !important;
+  align-self: stretch;
+  justify-content: space-around;
+  margin-top: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.order-user-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-user-stats b {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.order-user-stats span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .order-user-address {

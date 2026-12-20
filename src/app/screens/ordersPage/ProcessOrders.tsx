@@ -2,6 +2,8 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { Box, Button, Stack } from "@mui/material";
+import { Link } from "react-router-dom";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import OrderBox from "./OrderBox";
 import { retrieveProcessOrders } from "./selector";
 import { Order } from "../../../lib/types/order";
@@ -48,11 +50,8 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
   return (
     <Stack className="order-list">
       {processOrders.length !== 0 ? (
-        processOrders.map((order: Order) => (
-          <OrderBox key={order._id} order={order}>
-            <Box className="order-date">
-              {new Date(order.updatedAt).toLocaleDateString()}
-            </Box>
+        processOrders.map((order: Order, index: number) => (
+          <OrderBox key={order._id} order={order} index={index}>
             <Button
               value={order._id}
               variant="contained"
@@ -65,7 +64,13 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
           </OrderBox>
         ))
       ) : (
-        <Box className="no-data">No orders in process!</Box>
+        <Stack className="empty-state">
+          <LocalShippingOutlinedIcon />
+          <Box className="empty-title">No orders on the way</Box>
+          <Link to="/products">
+            <Button variant="contained">Browse parts</Button>
+          </Link>
+        </Stack>
       )}
     </Stack>
   );

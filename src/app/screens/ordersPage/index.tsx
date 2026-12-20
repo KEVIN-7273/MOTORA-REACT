@@ -1,6 +1,6 @@
 import React, { SyntheticEvent, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { Dispatch } from "@reduxjs/toolkit";
+import { useDispatch, useSelector } from "react-redux";
+import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { Redirect } from "react-router-dom";
 import { Box, Container, Stack, Tab, Tabs } from "@mui/material";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -8,6 +8,11 @@ import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
 import { setFinishedOrders, setPausedOrders, setProcessOrders } from "./slice";
+import {
+  retrieveFinishedOrders,
+  retrievePausedOrders,
+  retrieveProcessOrders,
+} from "./selector";
 import { Order, OrderInquiry } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import { serverApi } from "../../../lib/config";
@@ -22,10 +27,23 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
 });
 
+const ordersRetriever = createSelector(
+  retrievePausedOrders,
+  retrieveProcessOrders,
+  retrieveFinishedOrders,
+  (pausedOrders, processOrders, finishedOrders) => ({
+    pausedOrders,
+    processOrders,
+    finishedOrders,
+  })
+);
+
 export default function OrdersPage() {
   const { orderBuilder, authMember } = useGlobals();
   const { setPausedOrders, setProcessOrders, setFinishedOrders } =
     actionDispatch(useDispatch());
+  const { pausedOrders, processOrders, finishedOrders } =
+    useSelector(ordersRetriever);
   const [value, setValue] = useState("1");
   const [orderInquiry] = useState<Omit<OrderInquiry, "orderStatus">>({
     page: 1,
@@ -62,14 +80,21 @@ export default function OrdersPage() {
 
   return (
     <div className="order-page">
+      <Box className="products-banner">
+        <Container>
+          <Box className="page-title">My orders</Box>
+          <Box className="page-subtitle">
+            Pay for paused orders and confirm when your parts arrive.
+          </Box>
+        </Container>
+      </Box>
       <Container className="order-container">
         <Stack className="order-left">
-          <Box className="page-title">My orders</Box>
           <Box className="order-nav-frame">
-            <Tabs value={value} onChange={handleChange}>
-              <Tab label="Paused" value="1" />
-              <Tab label="Process" value="2" />
-              <Tab label="Finished" value="3" />
+            <Tabs value={value} onChange={handleChange} variant="fullWidth">
+              <Tab label={`Paused (${pausedOrders.length})`} value="1" />
+              <Tab label={`On the way (${processOrders.length})`} value="2" />
+              <Tab label={`Delivered (${finishedOrders.length})`} value="3" />
             </Tabs>
           </Box>
 
@@ -93,6 +118,20 @@ export default function OrdersPage() {
             />
             <Box className="order-user-name">{authMember.memberNick}</Box>
             <Box className="order-user-type">{authMember.memberType}</Box>
+            <Stack className="order-user-stats">
+              <Box>
+                <b>{authMember.memberPoints}</b>
+                <span>points</span>
+              </Box>
+              <Box>
+                <b>{pausedOrders.length + processOrders.length}</b>
+                <span>active</span>
+              </Box>
+              <Box>
+                <b>{finishedOrders.length}</b>
+                <span>delivered</span>
+              </Box>
+            </Stack>
             <Box className="order-user-address">
               <LocationOnOutlinedIcon fontSize="small" />
               <span>

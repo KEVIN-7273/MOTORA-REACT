@@ -8,29 +8,6 @@
   padding-top: 30px;
 }
 
-.products-banner {
-  padding: 34px 0 30px;
-  margin-bottom: 30px;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(91, 179, 230, 0.25), transparent 40%),
-    linear-gradient(180deg, #ffffff, var(--bg));
-  border-bottom: 1px solid var(--line);
-}
-
-.products-banner .MuiBreadcrumbs-root {
-  margin-bottom: 12px;
-  font-size: 14px;
-}
-
-.products-banner .MuiBreadcrumbs-root span {
-  color: var(--muted);
-}
-
-.products-banner .crumb-current,
-.capitalize {
-  text-transform: capitalize;
-}
-
 .products-layout {
   flex-direction: row !important;
   align-items: flex-start;
@@ -153,41 +130,6 @@
 
 .products-grid.list {
   grid-template-columns: 1fr;
-}
-
-.empty-state {
-  align-items: center;
-  gap: 10px;
-  padding: 60px 20px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px dashed var(--accent-line);
-  text-align: center;
-}
-
-.empty-state > svg {
-  width: 64px;
-  height: 64px;
-  padding: 14px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  color: var(--accent);
-}
-
-.empty-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.empty-text {
-  color: var(--muted);
-}
-
-.empty-state .MuiButton-root {
-  margin-top: 8px;
-  border-radius: 999px;
-  box-shadow: none;
 }
 
 .pagination-section {

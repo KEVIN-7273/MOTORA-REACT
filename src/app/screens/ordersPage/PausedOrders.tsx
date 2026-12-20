@@ -2,6 +2,8 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { Box, Button, Stack } from "@mui/material";
+import { Link } from "react-router-dom";
+import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
 import OrderBox from "./OrderBox";
 import { retrievePausedOrders } from "./selector";
 import { Order } from "../../../lib/types/order";
@@ -70,8 +72,8 @@ export default function PausedOrders(props: PausedOrdersProps) {
   return (
     <Stack className="order-list">
       {pausedOrders.length !== 0 ? (
-        pausedOrders.map((order: Order) => (
-          <OrderBox key={order._id} order={order}>
+        pausedOrders.map((order: Order, index: number) => (
+          <OrderBox key={order._id} order={order} index={index}>
             <Button
               value={order._id}
               variant="outlined"
@@ -92,7 +94,13 @@ export default function PausedOrders(props: PausedOrdersProps) {
           </OrderBox>
         ))
       ) : (
-        <Box className="no-data">No paused orders!</Box>
+        <Stack className="empty-state">
+          <HourglassEmptyIcon />
+          <Box className="empty-title">No paused orders</Box>
+          <Link to="/products">
+            <Button variant="contained">Browse parts</Button>
+          </Link>
+        </Stack>
       )}
     </Stack>
   );
