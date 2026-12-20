@@ -1,0 +1,214 @@
+/* ===== Navbar (umumiy) ===== */
+.navbar-container {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.menu {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.links {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 26px;
+}
+
+.hover-line a {
+  position: relative;
+  padding: 6px 0;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: color 0.2s;
+}
+
+.hover-line a:hover,
+.hover-line a.underline {
+  color: var(--accent);
+}
+
+.hover-line a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.hover-line a:hover::after,
+.hover-line a.underline::after {
+  width: 100%;
+}
+
+.cart-icon {
+  color: var(--text-soft);
+}
+
+.login-button {
+  border-radius: 999px !important;
+  padding: 6px 22px !important;
+  box-shadow: none !important;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-line);
+  cursor: pointer;
+}
+
+/* ===== Home navbar (hero bilan) ===== */
+.home-navbar {
+  background: linear-gradient(180deg, #ffffff 0%, #e8f4fc 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-frame {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 0 70px;
+}
+
+.header-frame .detail {
+  max-width: 520px;
+  gap: 18px;
+}
+
+.head-badge {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.head-main-txt {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.head-main-txt span {
+  color: var(--accent);
+}
+
+.head-txt {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.head-buttons {
+  flex-direction: row !important;
+  gap: 14px;
+}
+
+.head-buttons .MuiButton-root {
+  border-radius: 999px;
+  padding: 10px 30px;
+  box-shadow: none;
+}
+
+.signup-button {
+  background: #ffffff !important;
+}
+
+.logo-frame img {
+  width: 500px;
+  animation: car-float 4s ease-in-out infinite;
+}
+
+@keyframes car-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ===== Other navbar ===== */
+.other-navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ===== Basket menyusi ===== */
+.basket-paper {
+  margin-top: 8px;
+  border-radius: 14px !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(31, 111, 178, 0.12) !important;
+}
+
+.basket-frame {
+  width: 340px;
+  padding: 4px 16px;
+}
+
+.basket-title {
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+.basket-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 8px;
+  border-top: 1px solid var(--line);
+}
+
+.basket-bottom .price {
+  font-weight: 600;
+}
+
+/* ===== Kichik ekranlar ===== */
+@media (max-width: 900px) {
+  .links {
+    gap: 14px;
+  }
+
+  .header-frame {
+    flex-direction: column !important;
+    gap: 30px;
+  }
+
+  .head-main-txt {
+    font-size: 36px;
+  }
+
+  .logo-frame img {
+    width: 100%;
+  }
+}

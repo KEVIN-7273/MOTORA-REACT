@@ -1,0 +1,63 @@
+import React from "react";
+import { Box, Button, Container, Stack } from "@mui/material";
+import { NavLink } from "react-router-dom";
+import Basket from "./Basket";
+
+export default function OtherNavbar() {
+  const authMember = null;
+
+  return (
+    <div className="other-navbar">
+      <Container className="navbar-container">
+        <Stack className="menu">
+          <NavLink to="/" className="brand">
+            <img src="/icons/favicon.svg" alt="MOTORA" />
+            MOTORA
+          </NavLink>
+
+          <Stack className="links">
+            <Box className="hover-line">
+              <NavLink to="/" exact activeClassName="underline">
+                Home
+              </NavLink>
+            </Box>
+            <Box className="hover-line">
+              <NavLink to="/products" activeClassName="underline">
+                Parts
+              </NavLink>
+            </Box>
+            {authMember ? (
+              <Box className="hover-line">
+                <NavLink to="/orders" activeClassName="underline">
+                  Orders
+                </NavLink>
+              </Box>
+            ) : null}
+            {authMember ? (
+              <Box className="hover-line">
+                <NavLink to="/member-page" activeClassName="underline">
+                  My Page
+                </NavLink>
+              </Box>
+            ) : null}
+            <Box className="hover-line">
+              <NavLink to="/help" activeClassName="underline">
+                Help
+              </NavLink>
+            </Box>
+
+            <Basket />
+
+            {!authMember ? (
+              <Button variant="contained" className="login-button">
+                Login
+              </Button>
+            ) : (
+              <img className="user-avatar" src="/icons/default-user.svg" alt="" />
+            )}
+          </Stack>
+        </Stack>
+      </Container>
+    </div>
+  );
+}
