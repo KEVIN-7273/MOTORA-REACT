@@ -1,0 +1,141 @@
+/* ===== Help sahifasi ===== */
+.help-page {
+  padding: 40px 0 20px;
+}
+
+.help-container {
+  max-width: 900px !important;
+}
+
+.help-menu {
+  margin-top: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.help-menu .MuiTab-root {
+  font-weight: 600;
+}
+
+.help-main-content {
+  margin-top: 24px;
+}
+
+.rules-frame {
+  padding: 10px 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.rules-frame p {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.rules-frame p:last-child {
+  border-bottom: none;
+}
+
+.rules-frame p span {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+  line-height: 28px;
+}
+
+.accordion-menu {
+  gap: 10px;
+}
+
+.accordion-menu .MuiAccordion-root {
+  border-radius: 14px !important;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.accordion-menu .MuiAccordion-root::before {
+  display: none;
+}
+
+.accordion-menu .MuiAccordionSummary-content {
+  font-weight: 600;
+}
+
+.accordion-menu .MuiAccordionDetails-root {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.admin-letter-box {
+  padding: 28px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.admin-letter-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.admin-letter-box > p {
+  margin: 6px 0 18px;
+  color: var(--muted);
+}
+
+.admin-letter-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-letter-frame label {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-letter-frame input,
+.admin-letter-frame textarea {
+  margin-bottom: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #f9fbfe;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-letter-frame input:focus,
+.admin-letter-frame textarea:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
+.admin-letter-frame textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-letter-button {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-letter-button .MuiButton-root {
+  padding: 8px 34px;
+  border-radius: 999px;
+  box-shadow: none;
+}

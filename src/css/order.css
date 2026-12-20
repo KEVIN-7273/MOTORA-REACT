@@ -1,0 +1,216 @@
+/* ===== Orders sahifasi ===== */
+.order-page {
+  padding: 40px 0 20px;
+}
+
+.order-container {
+  display: flex !important;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.order-left {
+  flex: 1;
+  gap: 18px;
+}
+
+.order-nav-frame {
+  border-bottom: 1px solid var(--line);
+}
+
+.order-nav-frame .MuiTab-root {
+  font-weight: 600;
+}
+
+.order-main-content {
+  gap: 16px;
+}
+
+.order-main-box {
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.order-box-scroll {
+  padding: 10px 22px;
+}
+
+.orders-name-price {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.orders-name-price:last-child {
+  border-bottom: none;
+}
+
+.order-dish-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #eef6fc;
+  object-fit: cover;
+}
+
+.title-dish {
+  flex: 1;
+  font-weight: 600;
+}
+
+.title-dish span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.price-box {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 14px;
+}
+
+.price-box p {
+  margin: 0;
+}
+
+.price-box span {
+  color: var(--muted);
+}
+
+.price-box .item-total {
+  min-width: 60px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.total-price-box {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  background: var(--accent-light);
+}
+
+.box-total {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.box-total p {
+  margin: 0;
+}
+
+.box-total span {
+  color: var(--muted);
+}
+
+.box-total .total-sum {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.order-buttons {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-button {
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+.order-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* O'ng tomon: member kartasi */
+.order-right {
+  width: 300px;
+  gap: 16px;
+}
+
+.order-info-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.order-user-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-light);
+}
+
+.order-user-name {
+  margin-top: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.order-user-type {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-user-address {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.delivery-box {
+  align-items: flex-start;
+}
+
+.delivery-title {
+  font-weight: 600;
+}
+
+.delivery-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .order-container {
+    flex-direction: column;
+  }
+
+  .order-right {
+    width: 100%;
+  }
+
+  .total-price-box {
+    flex-direction: column !important;
+    align-items: flex-start;
+  }
+}

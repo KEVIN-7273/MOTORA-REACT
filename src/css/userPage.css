@@ -1,0 +1,144 @@
+/* ===== User sahifasi ===== */
+.user-page {
+  padding: 40px 0 20px;
+}
+
+.my-page-frame {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.my-page-left {
+  flex: 1;
+  gap: 18px;
+}
+
+.menu-content {
+  padding: 28px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.my-page-right {
+  width: 300px;
+}
+
+.user-info-list {
+  align-self: stretch;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.user-info-list span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-desc {
+  align-self: stretch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Settings formasi */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.member-media-frame {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mb-image {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent-light);
+}
+
+.media-change-box span {
+  font-weight: 600;
+}
+
+.media-change-box p {
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.input-frame {
+  display: flex;
+  gap: 16px;
+}
+
+.long-input,
+.short-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.spec-label {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.spec-input,
+.spec-textarea {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #f9fbfe;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+}
+
+.spec-input:focus,
+.spec-textarea:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
+.spec-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.save-box {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-box .MuiButton-root {
+  padding: 8px 34px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .my-page-frame,
+  .input-frame {
+    flex-direction: column !important;
+  }
+
+  .my-page-right {
+    width: 100%;
+  }
+}
