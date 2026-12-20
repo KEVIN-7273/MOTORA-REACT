@@ -19,8 +19,9 @@
 
 /* ===== Mashina tanlash ===== */
 .car-selector-frame {
-  margin-top: -40px;
+  margin-top: -70px;
   position: relative;
+  z-index: 6;
 }
 
 .car-selector {
