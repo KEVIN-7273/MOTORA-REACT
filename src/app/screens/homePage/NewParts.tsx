@@ -1,36 +1,34 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { createSelector } from "@reduxjs/toolkit";
-import { Box, Container, Stack } from "@mui/material";
-import ProductCard from "../../components/productCard";
+import PartsSlider from "../../components/partsSlider";
 import { retrieveNewParts } from "./selector";
-import { Product } from "../../../lib/types/product";
+import { CartItem } from "../../../lib/types/search";
 
 /** REDUX SLICE & SELECTOR **/
 const newPartsRetriever = createSelector(retrieveNewParts, (newParts) => ({
   newParts,
 }));
 
-export default function NewParts() {
+interface NewPartsProps {
+  loading: boolean;
+  onAdd: (item: CartItem) => void;
+}
+
+export default function NewParts(props: NewPartsProps) {
+  const { loading, onAdd } = props;
   const { newParts } = useSelector(newPartsRetriever);
 
   return (
-    <div className="new-parts-frame">
-      <Container>
-        <Stack className="section-head">
-          <Box className="category-title">New arrivals</Box>
-          <Box className="section-sub">Fresh parts in our store</Box>
-        </Stack>
-        <Stack className="cards-frame">
-          {newParts.length !== 0 ? (
-            newParts.map((product: Product) => (
-              <ProductCard key={product._id} product={product} />
-            ))
-          ) : (
-            <Box className="no-data">New parts are not available!</Box>
-          )}
-        </Stack>
-      </Container>
-    </div>
+    <PartsSlider
+      id="new"
+      title="New arrivals"
+      subtitle="Fresh parts in our store"
+      products={newParts}
+      loading={loading}
+      onAdd={onAdd}
+      viewAllLink="/products"
+      emptyText="New parts are not available!"
+    />
   );
 }

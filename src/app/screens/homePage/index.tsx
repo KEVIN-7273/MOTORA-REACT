@@ -1,15 +1,18 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import CarSelector from "./CarSelector";
 import Categories from "./Categories";
 import PopularParts from "./PopularParts";
 import NewParts from "./NewParts";
-import StoreInfo from "./StoreInfo";
+import Statistics from "./Statistics";
+import WhyUs from "./WhyUs";
+import Brands from "./Brands";
 import TopCustomers from "./TopCustomers";
 import { setNewParts, setPopularParts, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
+import { CartItem } from "../../../lib/types/search";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
@@ -21,28 +24,29 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
 });
 
-export default function HomePage() {
+interface HomePageProps {
+  onAdd: (item: CartItem) => void;
+}
+
+export default function HomePage(props: HomePageProps) {
+  const { onAdd } = props;
   const { setPopularParts, setNewParts, setTopUsers } =
     actionDispatch(useDispatch());
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const product = new ProductService();
-
-    product
-      .getProducts({ page: 1, limit: 4, order: "productViews" })
-      .then((data) => setPopularParts(data))
-      .catch((err) => console.log(err));
-
-    product
-      .getProducts({ page: 1, limit: 4, order: "createdAt" })
-      .then((data) => setNewParts(data))
-      .catch((err) => console.log(err));
-
     const member = new MemberService();
-    member
-      .getTopUsers()
-      .then((data) => setTopUsers(data))
-      .catch((err) => console.log(err));
+
+    Promise.allSettled([
+      product
+        .getProducts({ page: 1, limit: 8, order: "productViews" })
+        .then((data) => setPopularParts(data)),
+      product
+        .getProducts({ page: 1, limit: 8, order: "createdAt" })
+        .then((data) => setNewParts(data)),
+      member.getTopUsers().then((data) => setTopUsers(data)),
+    ]).then(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -50,9 +54,11 @@ export default function HomePage() {
     <div className="homepage">
       <CarSelector />
       <Categories />
-      <PopularParts />
-      <StoreInfo />
-      <NewParts />
+      <PopularParts loading={loading} onAdd={onAdd} />
+      <Statistics />
+      <NewParts loading={loading} onAdd={onAdd} />
+      <WhyUs />
+      <Brands />
       <TopCustomers />
     </div>
   );
