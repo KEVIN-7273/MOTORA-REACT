@@ -1,0 +1,293 @@
+/* ===== Products sahifasi ===== */
+.products,
+.chosen-product {
+  padding: 40px 0 20px;
+}
+
+.products-head {
+  flex-direction: row !important;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.search-input {
+  width: 340px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.my-car-bar {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.my-car-bar span {
+  flex: 1;
+  color: var(--text);
+}
+
+.filter-bar {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.category-chips {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chips .chip {
+  border-radius: 999px;
+  padding: 4px 14px;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.category-chips .MuiButton-outlined {
+  background: #ffffff;
+  border-color: var(--line);
+  color: var(--text-soft);
+}
+
+.sort-buttons {
+  flex-direction: row !important;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.sort-buttons .MuiButton-root {
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.pagination-section {
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* ===== Bitta product ===== */
+.chosen-frame {
+  flex-direction: row !important;
+  gap: 40px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.chosen-gallery {
+  width: 46%;
+  gap: 12px;
+}
+
+.main-image {
+  height: 400px;
+  border-radius: 16px;
+  background: #eef6fc;
+  overflow: hidden;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thumbs {
+  flex-direction: row !important;
+  gap: 10px;
+}
+
+.thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #eef6fc;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.thumb.active {
+  border-color: var(--accent);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chosen-info {
+  flex: 1;
+  gap: 12px;
+}
+
+.info-category {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.info-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.info-sub {
+  color: var(--muted);
+}
+
+.info-rating {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info-rating .views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-desc {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.vehicles-title {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.vehicle-chips {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vehicle-chip {
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: #f4f9fd;
+  border: 1px solid var(--accent-line);
+  font-size: 13px;
+}
+
+.vehicle-chip.universal {
+  border-style: dashed;
+  color: var(--accent);
+}
+
+.buy-box {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--accent-light);
+}
+
+.info-price {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.info-stock {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.add-button {
+  border-radius: 999px !important;
+  padding: 10px 26px !important;
+  box-shadow: none !important;
+}
+
+/* ===== Sharhlar ===== */
+.reviews-frame {
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.review-list {
+  gap: 12px;
+}
+
+.review-box {
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.review-head {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-head img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-head .MuiRating-root {
+  margin-left: auto;
+}
+
+.review-nick {
+  font-weight: 600;
+}
+
+.review-date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.review-content {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .products-head,
+  .filter-bar,
+  .chosen-frame {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .search-input,
+  .chosen-gallery {
+    width: 100%;
+  }
+}
