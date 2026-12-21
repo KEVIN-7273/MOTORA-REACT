@@ -40,6 +40,7 @@ import { CartItem } from "../../../lib/types/search";
 import { serverApi } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
+import useRecentParts from "../../hooks/useRecentParts";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/navigation";
@@ -73,6 +74,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const [quantity, setQuantity] = useState<number>(1);
   const [tab, setTab] = useState<string>("description");
   const [related, setRelated] = useState<Product[]>([]);
+  const { addRecentPart } = useRecentParts();
 
   const getProductHandler = () => {
     const product = new ProductService();
@@ -96,6 +98,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
+
+  useEffect(() => {
+    if (chosenProduct && chosenProduct._id === productId)
+      addRecentPart(chosenProduct);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosenProduct?._id, productId]);
 
   const category = chosenProduct?.productCategory;
   useEffect(() => {
