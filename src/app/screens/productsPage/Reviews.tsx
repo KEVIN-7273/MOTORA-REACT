@@ -37,7 +37,6 @@ export default function Reviews(props: ReviewsProps) {
       .catch((err) => console.log(err));
   }, [reviewInquiry, rebuild]);
 
-  /** HANDLERS **/
   const moreReviewsHandler = () => {
     setReviewInquiry({ ...reviewInquiry, limit: reviewInquiry.limit + 5 });
   };

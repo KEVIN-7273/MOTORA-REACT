@@ -24,7 +24,6 @@ export default function ProductCard(props: ProductCardProps) {
   const soldOut = product.productLeftCount === 0;
   const fits = product.productVehicles.length;
 
-  /** HANDLERS **/
   const addHandler = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!onAdd) return;

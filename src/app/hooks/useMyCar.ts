@@ -9,7 +9,6 @@ const readCar = (): Vehicle | null => {
   return carJson ? JSON.parse(carJson) : null;
 };
 
-// tanlangan mashina navbar, bosh sahifa va mahsulotlar sahifasida bir xil ko'rinishi uchun
 const useMyCar = () => {
   const [myCar, setMyCar] = useState<Vehicle | null>(readCar);
 

@@ -12,7 +12,6 @@ const readParts = (): Product[] => {
 const useRecentParts = () => {
   const [recentParts, setRecentParts] = useState<Product[]>(readParts);
 
-  // oxirgi ochilgan qism ro'yxat boshiga qo'yiladi, takrorlar olib tashlanadi
   const addRecentPart = (product: Product) => {
     const list = [
       product,

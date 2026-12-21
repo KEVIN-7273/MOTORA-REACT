@@ -17,7 +17,6 @@ import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 
-// har bir sahifa kerak bo'lganda alohida yuklanadi
 const HomePage = lazy(() => import("./screens/homePage"));
 const ProductsPage = lazy(() => import("./screens/productsPage"));
 const OrdersPage = lazy(() => import("./screens/ordersPage"));
@@ -36,7 +35,6 @@ function App() {
 
   useEffect(() => {
     if (!authMember) return;
-    // cookie eskirgan bo'lsa localStorage dagi member ham o'chiriladi
     const member = new MemberService();
     member
       .getMemberDetail()
@@ -54,7 +52,6 @@ function App() {
     window.scrollTo({ top: 0 });
   }, [location.pathname]);
 
-  /** HANDLERS **/
   const addToCartHandler = (item: CartItem) => {
     onAdd(item);
     setAddedName(`${item.quantity} x ${item.name}`);

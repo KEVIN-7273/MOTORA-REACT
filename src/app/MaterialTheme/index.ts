@@ -1,6 +1,5 @@
 import { createTheme } from "@mui/material/styles";
 
-/** MOTORA - och (light) mavzu: oq + och havorang */
 const theme = createTheme({
   palette: {
     mode: "light",

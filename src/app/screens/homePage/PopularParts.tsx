@@ -5,7 +5,6 @@ import PartsSlider from "../../components/partsSlider";
 import { retrievePopularParts } from "./selector";
 import { CartItem } from "../../../lib/types/search";
 
-/** REDUX SLICE & SELECTOR **/
 const popularPartsRetriever = createSelector(
   retrievePopularParts,
   (popularParts) => ({ popularParts })

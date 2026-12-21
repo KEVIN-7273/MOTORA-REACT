@@ -41,7 +41,6 @@ export default function CarSelector() {
     (ele) => ele.vehicleBrand === brand && ele.vehicleModel === model
   );
 
-  /** HANDLERS **/
   const brandHandler = (value: string) => {
     setBrand(value);
     setModel("");

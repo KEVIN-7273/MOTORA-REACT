@@ -7,7 +7,6 @@ interface RevealProps {
   className?: string;
 }
 
-/** Scroll qilinganda blokni pastdan sekin chiqaradi */
 export default function Reveal(props: RevealProps) {
   const { children, delay = 0, className } = props;
 

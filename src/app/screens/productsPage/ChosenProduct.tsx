@@ -52,7 +52,6 @@ import "swiper/css/thumbs";
 import "swiper/css/zoom";
 import usePageTitle from "../../hooks/usePageTitle";
 
-/** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setStore: (data: Member) => dispatch(setStore(data)),
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
@@ -158,7 +157,6 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const left = chosenProduct.productLeftCount;
   const categoryName = chosenProduct.productCategory.replace("_", " & ");
 
-  /** HANDLERS **/
   const copyHandler = () => {
     navigator.clipboard
       .writeText(chosenProduct.productPartNumber)

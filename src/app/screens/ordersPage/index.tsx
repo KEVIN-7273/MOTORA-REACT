@@ -21,7 +21,6 @@ import OrderService from "../../services/OrderService";
 import "../../../css/order.css";
 import usePageTitle from "../../hooks/usePageTitle";
 
-/** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
   setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
@@ -73,7 +72,6 @@ export default function OrdersPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderInquiry, orderBuilder]);
 
-  /** HANDLERS **/
   const handleChange = (e: SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };

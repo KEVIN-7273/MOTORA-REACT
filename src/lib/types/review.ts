@@ -6,7 +6,6 @@ export interface Review {
   productId: string;
   createdAt: Date;
   updatedAt: Date;
-  /** from aggregation **/
   memberData?: {
     memberNick: string;
     memberImage?: string;

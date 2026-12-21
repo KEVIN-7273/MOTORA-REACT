@@ -9,7 +9,6 @@ import OrderBox from "./OrderBox";
 import { retrieveFinishedOrders } from "./selector";
 import { Order } from "../../../lib/types/order";
 
-/** REDUX SLICE & SELECTOR **/
 const finishedOrdersRetriever = createSelector(
   retrieveFinishedOrders,
   (finishedOrders) => ({ finishedOrders })

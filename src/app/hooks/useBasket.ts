@@ -11,7 +11,6 @@ const useBasket = () => {
     localStorage.setItem("cartData", JSON.stringify(cartUpdate));
   };
 
-  /** HANDLERS **/
   const onAdd = (input: CartItem) => {
     const exist = cartItems.find((item: CartItem) => item._id === input._id);
     if (exist) {

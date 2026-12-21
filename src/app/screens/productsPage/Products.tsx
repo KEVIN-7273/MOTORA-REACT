@@ -34,7 +34,6 @@ import useMyCar from "../../hooks/useMyCar";
 import ProductService from "../../services/ProductService";
 import usePageTitle from "../../hooks/usePageTitle";
 
-/** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setProducts: (data: Product[]) => dispatch(setProducts(data)),
 });
@@ -121,7 +120,6 @@ export default function Products(props: ProductsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  /** HANDLERS **/
   const changeUrl = (category?: ProductCategory, vehicleId?: string) => {
     const params = new URLSearchParams();
     if (category) params.set("category", category);

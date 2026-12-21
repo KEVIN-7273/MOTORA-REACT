@@ -52,7 +52,6 @@ export default function Basket(props: BasketProps) {
   const count: number = cartItems.reduce((a, c) => a + c.quantity, 0);
   const progress = Math.min((itemsPrice / FREE_DELIVERY_FROM) * 100, 100);
 
-  /** HANDLERS **/
   const proceedOrderHandler = async () => {
     try {
       setOpen(false);

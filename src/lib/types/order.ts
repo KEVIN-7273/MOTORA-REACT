@@ -24,7 +24,6 @@ export interface Order {
   memberId: string;
   createdAt: Date;
   updatedAt: Date;
-  /** from aggregation **/
   orderItems: OrderItem[];
   productData: Product[];
 }

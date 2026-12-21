@@ -1,9 +1,7 @@
-/* ===== User sahifasi ===== */
 .user-page {
   padding: 24px 0 30px;
 }
 
-/* Profil banneri */
 .profile-cover {
   position: relative;
   height: 180px;
@@ -165,7 +163,6 @@
   font-size: 14px;
 }
 
-/* Settings formasi */
 .settings {
   display: flex;
   flex-direction: column;

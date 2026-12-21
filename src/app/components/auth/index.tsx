@@ -46,7 +46,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     if (loginOpen) setMode("login");
   }, [signupOpen, loginOpen]);
 
-  /** HANDLERS **/
   const closeHandler = () => {
     handleSignupClose();
     handleLoginClose();

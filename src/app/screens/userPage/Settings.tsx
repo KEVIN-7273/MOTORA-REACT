@@ -27,7 +27,6 @@ export function Settings() {
     }
   );
 
-  /** HANDLERS **/
   const memberNickHandler = (e: T) => {
     setMemberUpdateInput({ ...memberUpdateInput, memberNick: e.target.value });
   };

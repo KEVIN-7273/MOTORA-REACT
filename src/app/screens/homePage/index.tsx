@@ -19,7 +19,6 @@ import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
 import usePageTitle from "../../hooks/usePageTitle";
 
-/** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularParts: (data: Product[]) => dispatch(setPopularParts(data)),
   setNewParts: (data: Product[]) => dispatch(setNewParts(data)),

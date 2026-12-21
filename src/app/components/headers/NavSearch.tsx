@@ -30,7 +30,6 @@ export default function NavSearch(props: NavSearchProps) {
       return;
     }
     setLoading(true);
-    // har bir harfda emas, yozib bo'lgandan keyin so'rov yuboriladi
     const timer = setTimeout(() => {
       const product = new ProductService();
       product
@@ -42,7 +41,6 @@ export default function NavSearch(props: NavSearchProps) {
     return () => clearTimeout(timer);
   }, [text]);
 
-  /** HANDLERS **/
   const selectHandler = (value: Product | string | null) => {
     if (!value) return;
     if (typeof value === "string") {

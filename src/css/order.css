@@ -1,4 +1,3 @@
-/* ===== Orders sahifasi ===== */
 .order-page {
   padding-bottom: 30px;
 }
@@ -186,7 +185,6 @@
   font-size: 13px;
 }
 
-/* O'ng tomon: member kartasi */
 .order-right {
   position: sticky;
   top: 96px;

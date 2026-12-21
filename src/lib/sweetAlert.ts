@@ -1,4 +1,3 @@
-/** SweetAlert Handling **/
 import Swal from "sweetalert2";
 import { Messages } from "./config";
 

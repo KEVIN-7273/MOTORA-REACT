@@ -1,4 +1,3 @@
-/* ===== Mahsulot kartochkasi ===== */
 .product-card {
   height: 100%;
   border-radius: 18px;
@@ -144,7 +143,6 @@
   box-shadow: none !important;
 }
 
-/* Ro'yxat ko'rinishi (products sahifasi) */
 .product-card.list {
   flex-direction: row !important;
 }

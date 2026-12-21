@@ -1,4 +1,3 @@
-/* ===== Products sahifasi ===== */
 .products,
 .chosen-product {
   padding-bottom: 30px;
@@ -14,7 +13,6 @@
   gap: 28px;
 }
 
-/* Chap filtr paneli */
 .filters-side {
   position: sticky;
   top: 96px;
@@ -86,7 +84,6 @@
   background: var(--bg) !important;
 }
 
-/* O'ng tomon */
 .products-main {
   flex: 1;
   min-width: 0;
@@ -172,7 +169,6 @@
   }
 }
 
-/* ===== Bitta product ===== */
 .chosen-crumbs {
   margin-bottom: 18px !important;
   font-size: 14px;
@@ -405,7 +401,6 @@
   font-size: 20px;
 }
 
-/* Tablar */
 .detail-tabs {
   margin-top: 30px;
   border-radius: 24px;
@@ -476,7 +471,6 @@
   color: var(--accent-dark);
 }
 
-/* ===== Sharhlar ===== */
 .reviews-frame {
   gap: 18px;
 }
@@ -545,8 +539,6 @@
   line-height: 1.6;
 }
 
-
-/* Do'kon haqida kichik blok */
 .store-box {
   flex-direction: row !important;
   align-items: center;
@@ -572,7 +564,6 @@
   font-size: 14px;
 }
 
-/* Sharh yozish formasi */
 .review-form {
   gap: 12px;
   padding: 20px;

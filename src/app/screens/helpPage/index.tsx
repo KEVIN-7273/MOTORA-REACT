@@ -26,7 +26,6 @@ export default function HelpPage() {
     if (tabs.includes(tab)) setValue(tab);
   }, [tab]);
 
-  /** HANDLERS **/
   const handleChange = (e: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
     history.replace(`/help#${newValue}`);

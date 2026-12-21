@@ -15,7 +15,6 @@ import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import MemberService from "../../services/MemberService";
 
-/** REDUX SLICE & SELECTOR **/
 const pausedOrdersRetriever = createSelector(
   retrievePausedOrders,
   (pausedOrders) => ({ pausedOrders })
@@ -30,7 +29,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
   const { authMember, setAuthMember, setOrderBuilder } = useGlobals();
   const { pausedOrders } = useSelector(pausedOrdersRetriever);
 
-  /** HANDLERS **/
   const deleteOrderHandler = async (e: T) => {
     try {
       if (!authMember) throw new Error(Messages.error2);
@@ -56,7 +54,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
         const order = new OrderService();
         await order.updateOrder({ orderId, orderStatus: OrderStatus.PROCESS });
 
-        // to'lovdan keyin ball oshadi, member ma'lumoti yangilanadi
         const member = new MemberService();
         setAuthMember(await member.getMemberDetail());
 

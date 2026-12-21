@@ -9,7 +9,6 @@ import { retrieveTopUsers } from "./selector";
 import { Member } from "../../../lib/types/member";
 import { serverApi } from "../../../lib/config";
 
-/** REDUX SLICE & SELECTOR **/
 const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
   topUsers,
 }));

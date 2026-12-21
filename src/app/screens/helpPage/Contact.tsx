@@ -58,7 +58,6 @@ export default function Contact() {
   };
   const hasError = errors.name || errors.phone || errors.message;
 
-  /** HANDLERS **/
   const changeHandler =
     (key: keyof LetterInput) => (e: React.ChangeEvent<HTMLInputElement>) => {
       setLetter({ ...letter, [key]: e.target.value });
