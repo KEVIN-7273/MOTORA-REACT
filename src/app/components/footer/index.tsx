@@ -27,7 +27,7 @@ export default function Footer() {
               <b>Can not find the right part?</b>
               <span>Send us your car model and VIN, we will find it for you.</span>
             </Box>
-            <Link to="/help">
+            <Link to="/help#contact">
               <Button variant="contained" className="cta-button">
                 Contact us
               </Button>

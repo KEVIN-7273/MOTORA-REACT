@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import { Box, Breadcrumbs, Container, Tab, Tabs } from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import QuizOutlinedIcon from "@mui/icons-material/QuizOutlined";
@@ -10,12 +10,24 @@ import Rules from "./Rules";
 import Contact from "./Contact";
 import "../../../css/help.css";
 
+const tabs = ["faq", "rules", "contact"];
+
 export default function HelpPage() {
-  const [value, setValue] = useState<string>("faq");
+  const history = useHistory();
+  const { hash } = useLocation();
+  const tab = hash.replace("#", "");
+  const [value, setValue] = useState<string>(
+    tabs.includes(tab) ? tab : "faq",
+  );
+
+  useEffect(() => {
+    if (tabs.includes(tab)) setValue(tab);
+  }, [tab]);
 
   /** HANDLERS **/
   const handleChange = (e: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
+    history.replace(`/help#${newValue}`);
   };
 
   return (
