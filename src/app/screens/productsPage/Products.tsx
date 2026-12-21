@@ -174,9 +174,11 @@ export default function Products(props: ProductsProps) {
     : null;
   const showCar = myCar && myCar._id === productSearch.vehicleId;
   usePageTitle(
-    categoryName
-      ? `${categoryName[0].toUpperCase()}${categoryName.slice(1)} parts`
-      : "Spare parts",
+    productSearch.search
+      ? `Search: ${productSearch.search}`
+      : categoryName
+        ? `${categoryName[0].toUpperCase()}${categoryName.slice(1)} parts`
+        : "Spare parts",
   );
 
   const filters = (
