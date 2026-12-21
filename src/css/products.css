@@ -288,7 +288,26 @@
 }
 
 .info-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
   color: var(--muted);
+}
+
+.copy-button.MuiIconButton-root {
+  margin-left: 2px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.copy-button.MuiIconButton-root:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.copy-button.copied {
+  color: #2e7d32;
 }
 
 .info-rating {

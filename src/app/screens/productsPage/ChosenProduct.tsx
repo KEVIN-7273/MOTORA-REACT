@@ -13,6 +13,7 @@ import {
   Stack,
   Tab,
   Tabs,
+  Tooltip,
 } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
@@ -29,6 +30,8 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import ReplayOutlinedIcon from "@mui/icons-material/ReplayOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CancelIcon from "@mui/icons-material/Cancel";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import DoneIcon from "@mui/icons-material/Done";
 import Reviews from "./Reviews";
 import PartsSlider from "../../components/partsSlider";
 import RecentParts from "../homePage/RecentParts";
@@ -76,6 +79,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const [quantity, setQuantity] = useState<number>(1);
   const [tab, setTab] = useState<string>("description");
   const [related, setRelated] = useState<Product[]>([]);
+  const [copied, setCopied] = useState<boolean>(false);
   const { addRecentPart } = useRecentParts();
   usePageTitle(
     chosenProduct?._id === productId ? chosenProduct.productName : "Spare part",
@@ -103,6 +107,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productId]);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   useEffect(() => {
     if (chosenProduct && chosenProduct._id === productId)
@@ -149,6 +159,13 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const categoryName = chosenProduct.productCategory.replace("_", " & ");
 
   /** HANDLERS **/
+  const copyHandler = () => {
+    navigator.clipboard
+      .writeText(chosenProduct.productPartNumber)
+      .then(() => setCopied(true))
+      .catch((err) => console.log(err));
+  };
+
   const addHandler = () => {
     onAdd({
       _id: chosenProduct._id,
@@ -234,6 +251,19 @@ export default function ChosenProduct(props: ChosenProductProps) {
             <Box className="info-sub">
               {chosenProduct.productBrand} · Part no.{" "}
               <b>{chosenProduct.productPartNumber}</b>
+              <Tooltip title={copied ? "Copied!" : "Copy part number"}>
+                <IconButton
+                  size="small"
+                  className={`copy-button ${copied ? "copied" : ""}`}
+                  onClick={copyHandler}
+                >
+                  {copied ? (
+                    <DoneIcon fontSize="inherit" />
+                  ) : (
+                    <ContentCopyIcon fontSize="inherit" />
+                  )}
+                </IconButton>
+              </Tooltip>
             </Box>
             <Stack className="info-rating">
               <Rating
