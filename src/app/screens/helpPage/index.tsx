@@ -41,7 +41,7 @@ export default function HelpPage() {
               {terms.map((term, index) => (
                 <p key={index}>
                   <span>{index + 1}</span>
-                  {term}
+                  {term.text}
                 </p>
               ))}
             </Box>
