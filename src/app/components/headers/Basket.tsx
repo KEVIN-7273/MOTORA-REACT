@@ -22,6 +22,8 @@ import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
+import OrderSuccess from "../orderSuccess";
+import { Order } from "../../../lib/types/order";
 
 const FREE_DELIVERY_FROM = 100;
 
@@ -38,6 +40,8 @@ export default function Basket(props: BasketProps) {
   const { authMember, setOrderBuilder } = useGlobals();
   const history = useHistory();
   const [open, setOpen] = useState<boolean>(false);
+  const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [placedCount, setPlacedCount] = useState<number>(0);
 
   const itemsPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,
@@ -55,11 +59,12 @@ export default function Basket(props: BasketProps) {
       if (!authMember) throw new Error(Messages.error2);
 
       const order = new OrderService();
-      await order.createOrder(cartItems);
+      const result = await order.createOrder(cartItems);
 
+      setPlacedCount(count);
+      setPlacedOrder(result);
       onDeleteAll();
       setOrderBuilder(new Date());
-      history.push("/orders");
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();
@@ -197,6 +202,16 @@ export default function Basket(props: BasketProps) {
           </>
         )}
       </Drawer>
+
+      <OrderSuccess
+        order={placedOrder}
+        count={placedCount}
+        onClose={() => setPlacedOrder(null)}
+        onOrders={() => {
+          setPlacedOrder(null);
+          history.push("/orders");
+        }}
+      />
     </>
   );
 }
