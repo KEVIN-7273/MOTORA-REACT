@@ -297,3 +297,24 @@
 .order-list {
   gap: 16px;
 }
+
+@media (max-width: 560px) {
+  .orders-name-price {
+    flex-wrap: wrap;
+  }
+
+  .title-dish {
+    flex: 1 1 calc(100% - 72px);
+  }
+
+  .price-box {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .order-nav-frame .MuiTab-root {
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+}
