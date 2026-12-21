@@ -7,6 +7,7 @@ import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
+import NotFound from "./screens/notFound";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -120,8 +121,11 @@ function App() {
         <Route path="/help">
           <HelpPage />
         </Route>
-        <Route path="/">
+        <Route exact path="/">
           <HomePage onAdd={addToCartHandler} />
+        </Route>
+        <Route path="*">
+          <NotFound />
         </Route>
       </Switch>
       <Footer />
