@@ -30,6 +30,7 @@ import { ProductCategory } from "../../../lib/enums/product.enum";
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { Vehicle } from "../../../lib/types/vehicle";
 import { CartItem } from "../../../lib/types/search";
+import useMyCar from "../../hooks/useMyCar";
 import ProductService from "../../services/ProductService";
 
 /** REDUX SLICE & SELECTOR **/
@@ -66,8 +67,7 @@ export default function Products(props: ProductsProps) {
   const vehicleParam = query.get("vehicleId");
   const searchParam = query.get("search") ?? "";
 
-  const carJson: string | null = localStorage.getItem("myCar");
-  const myCar: Vehicle | null = carJson ? JSON.parse(carJson) : null;
+  const { myCar, saveMyCar } = useMyCar();
 
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
@@ -135,7 +135,7 @@ export default function Products(props: ProductsProps) {
   };
 
   const vehicleHandler = (vehicle?: Vehicle) => {
-    if (vehicle) localStorage.setItem("myCar", JSON.stringify(vehicle));
+    if (vehicle) saveMyCar(vehicle);
     changeUrl(productSearch.productCategory, vehicle?._id);
     setFiltersOpen(false);
   };

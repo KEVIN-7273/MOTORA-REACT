@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useHistory } from "react-router-dom";
 import {
   Box,
   Button,
+  Chip,
   Container,
   Divider,
   Drawer,
@@ -15,10 +16,12 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import LogoutIcon from "@mui/icons-material/Logout";
+import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
 import Basket from "./Basket";
 import NavSearch from "./NavSearch";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
+import useMyCar from "../../hooks/useMyCar";
 import { serverApi } from "../../../lib/config";
 
 export interface NavbarProps {
@@ -54,6 +57,8 @@ export default function Navbar(props: NavbarOwnProps) {
     transparent,
   } = props;
   const { authMember } = useGlobals();
+  const { myCar, saveMyCar } = useMyCar();
+  const history = useHistory();
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
 
@@ -71,6 +76,19 @@ export default function Navbar(props: NavbarOwnProps) {
     { to: "/member-page", label: "My Page", exact: false, show: !!authMember },
     { to: "/help", label: "Help", exact: false, show: true },
   ].filter((link) => link.show);
+
+  const carChip = myCar && (
+    <Chip
+      className="my-car-chip"
+      icon={<DirectionsCarOutlinedIcon />}
+      label={`${myCar.vehicleModel} ${myCar.vehicleYear}`}
+      onClick={() => {
+        history.push(`/products?vehicleId=${myCar._id}`);
+        setDrawerOpen(false);
+      }}
+      onDelete={() => saveMyCar(null)}
+    />
+  );
 
   const navClass = [
     "navbar",
@@ -102,6 +120,7 @@ export default function Navbar(props: NavbarOwnProps) {
           </Stack>
 
           <Stack className="menu-actions">
+            <Box className="car-slot">{carChip}</Box>
             <NavSearch className="desktop-only" />
             <Basket
               cartItems={cartItems}
@@ -184,6 +203,12 @@ export default function Navbar(props: NavbarOwnProps) {
           </IconButton>
         </Stack>
         <NavSearch onDone={() => setDrawerOpen(false)} />
+        {myCar && (
+          <Box className="drawer-car">
+            <span>My car</span>
+            {carChip}
+          </Box>
+        )}
         <Stack className="drawer-links">
           {links.map((link) => (
             <NavLink

@@ -11,9 +11,11 @@ import {
 import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
 import { Vehicle } from "../../../lib/types/vehicle";
 import VehicleService from "../../services/VehicleService";
+import useMyCar from "../../hooks/useMyCar";
 
 export default function CarSelector() {
   const history = useHistory();
+  const { saveMyCar } = useMyCar();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [brand, setBrand] = useState<string>("");
   const [model, setModel] = useState<string>("");
@@ -54,7 +56,7 @@ export default function CarSelector() {
   const showPartsHandler = () => {
     const myCar = vehicles.find((ele) => ele._id === vehicleId);
     if (!myCar) return;
-    localStorage.setItem("myCar", JSON.stringify(myCar));
+    saveMyCar(myCar);
     history.push(`/products?vehicleId=${myCar._id}`);
   };
 

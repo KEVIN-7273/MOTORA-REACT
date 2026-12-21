@@ -159,6 +159,38 @@
   margin-top: 16px;
 }
 
+/* ===== Mening mashinam ===== */
+.my-car-chip.MuiChip-root {
+  max-width: 170px;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.my-car-chip .MuiChip-icon {
+  color: var(--accent);
+}
+
+.my-car-chip .MuiChip-deleteIcon {
+  color: var(--accent-line);
+}
+
+.my-car-chip .MuiChip-deleteIcon:hover {
+  color: var(--accent);
+}
+
+.drawer-car {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--accent-line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* ===== Navbar qidiruvi ===== */
 .nav-search {
   width: 250px;
@@ -589,6 +621,10 @@
 @media (max-width: 1150px) {
   .nav-search {
     width: 190px;
+  }
+
+  .car-slot {
+    display: none;
   }
 }
 
