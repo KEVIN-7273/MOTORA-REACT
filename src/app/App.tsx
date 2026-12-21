@@ -45,6 +45,10 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
+
   /** HANDLERS **/
   const addToCartHandler = (item: CartItem) => {
     onAdd(item);
