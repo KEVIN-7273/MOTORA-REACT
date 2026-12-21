@@ -334,3 +334,45 @@
 .contact-info-text {
   font-weight: 600;
 }
+
+@media (max-width: 900px) {
+  .rules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .help-menu .MuiTab-root {
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .help-menu .MuiTab-root .MuiTab-iconWrapper {
+    display: none;
+  }
+
+  .rules-grid,
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .rules-grid {
+    gap: 12px;
+  }
+
+  .contact-card {
+    padding: 22px 18px;
+  }
+
+  .faq-question {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
