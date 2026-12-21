@@ -16,6 +16,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import LogoutIcon from "@mui/icons-material/Logout";
 import Basket from "./Basket";
+import NavSearch from "./NavSearch";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
@@ -101,6 +102,7 @@ export default function Navbar(props: NavbarOwnProps) {
           </Stack>
 
           <Stack className="menu-actions">
+            <NavSearch className="desktop-only" />
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -181,6 +183,7 @@ export default function Navbar(props: NavbarOwnProps) {
             <CloseIcon />
           </IconButton>
         </Stack>
+        <NavSearch onDone={() => setDrawerOpen(false)} />
         <Stack className="drawer-links">
           {links.map((link) => (
             <NavLink
