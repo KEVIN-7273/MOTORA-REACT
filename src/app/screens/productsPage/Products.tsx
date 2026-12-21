@@ -32,6 +32,7 @@ import { Vehicle } from "../../../lib/types/vehicle";
 import { CartItem } from "../../../lib/types/search";
 import useMyCar from "../../hooks/useMyCar";
 import ProductService from "../../services/ProductService";
+import usePageTitle from "../../hooks/usePageTitle";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -172,6 +173,11 @@ export default function Products(props: ProductsProps) {
     ? productSearch.productCategory.replace("_", " & ").toLowerCase()
     : null;
   const showCar = myCar && myCar._id === productSearch.vehicleId;
+  usePageTitle(
+    categoryName
+      ? `${categoryName[0].toUpperCase()}${categoryName.slice(1)} parts`
+      : "Spare parts",
+  );
 
   const filters = (
     <Filters

@@ -17,6 +17,7 @@ import { CartItem } from "../../../lib/types/search";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import "../../../css/home.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -31,6 +32,7 @@ interface HomePageProps {
 
 export default function HomePage(props: HomePageProps) {
   const { onAdd } = props;
+  usePageTitle();
   const { setPopularParts, setNewParts, setTopUsers } =
     actionDispatch(useDispatch());
   const [loading, setLoading] = useState<boolean>(true);

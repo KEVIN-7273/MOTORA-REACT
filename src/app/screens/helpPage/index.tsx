@@ -9,10 +9,12 @@ import Faq from "./Faq";
 import Rules from "./Rules";
 import Contact from "./Contact";
 import "../../../css/help.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const tabs = ["faq", "rules", "contact"];
 
 export default function HelpPage() {
+  usePageTitle("Help center");
   const history = useHistory();
   const { hash } = useLocation();
   const tab = hash.replace("#", "");

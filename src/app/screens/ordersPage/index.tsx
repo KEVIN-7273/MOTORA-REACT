@@ -19,6 +19,7 @@ import { serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import "../../../css/order.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -39,6 +40,7 @@ const ordersRetriever = createSelector(
 );
 
 export default function OrdersPage() {
+  usePageTitle("My orders");
   const { orderBuilder, authMember } = useGlobals();
   const { setPausedOrders, setProcessOrders, setFinishedOrders } =
     actionDispatch(useDispatch());

@@ -15,8 +15,10 @@ import { serverApi } from "../../../lib/config";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import "../../../css/userPage.css";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function UserPage() {
+  usePageTitle("My page");
   const { authMember, orderBuilder } = useGlobals();
   const [counts, setCounts] = useState({ active: 0, finished: 0 });
 

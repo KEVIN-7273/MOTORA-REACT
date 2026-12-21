@@ -47,6 +47,7 @@ import "swiper/css/free-mode";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 import "swiper/css/zoom";
+import usePageTitle from "../../hooks/usePageTitle";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -76,6 +77,9 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const [tab, setTab] = useState<string>("description");
   const [related, setRelated] = useState<Product[]>([]);
   const { addRecentPart } = useRecentParts();
+  usePageTitle(
+    chosenProduct?._id === productId ? chosenProduct.productName : "Spare part",
+  );
 
   const getProductHandler = () => {
     const product = new ProductService();

@@ -5,8 +5,10 @@ import { Box, Button, Container, Stack } from "@mui/material";
 import CarRepairOutlinedIcon from "@mui/icons-material/CarRepairOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import NavSearch from "../../components/headers/NavSearch";
+import usePageTitle from "../../hooks/usePageTitle";
 
 export default function NotFound() {
+  usePageTitle("Page not found");
   return (
     <div className="not-found">
       <Container>
