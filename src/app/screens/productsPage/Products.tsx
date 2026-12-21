@@ -64,6 +64,7 @@ export default function Products(props: ProductsProps) {
   const query = new URLSearchParams(location.search);
   const categoryParam = query.get("category") as ProductCategory | null;
   const vehicleParam = query.get("vehicleId");
+  const searchParam = query.get("search") ?? "";
 
   const carJson: string | null = localStorage.getItem("myCar");
   const myCar: Vehicle | null = carJson ? JSON.parse(carJson) : null;
@@ -74,9 +75,9 @@ export default function Products(props: ProductsProps) {
     order: "createdAt",
     productCategory: categoryParam ?? undefined,
     vehicleId: vehicleParam ?? undefined,
-    search: "",
+    search: searchParam,
   });
-  const [searchText, setSearchText] = useState<string>("");
+  const [searchText, setSearchText] = useState<string>(searchParam);
   const [loading, setLoading] = useState<boolean>(true);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [priceRange, setPriceRange] = useState<number[]>([0, MAX_PRICE]);
@@ -91,6 +92,15 @@ export default function Products(props: ProductsProps) {
       return { ...prev, page: 1, productCategory: category, vehicleId };
     });
   }, [categoryParam, vehicleParam]);
+
+  useEffect(() => {
+    setSearchText(searchParam);
+    setProductSearch((prev) =>
+      prev.search === searchParam
+        ? prev
+        : { ...prev, page: 1, search: searchParam },
+    );
+  }, [searchParam]);
 
   useEffect(() => {
     setLoading(true);
