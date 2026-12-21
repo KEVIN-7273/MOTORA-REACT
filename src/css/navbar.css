@@ -552,4 +552,9 @@
   .hero-swiper .swiper-button-next {
     display: none;
   }
+
+  .hero-credit {
+    top: 92px;
+    bottom: auto;
+  }
 }

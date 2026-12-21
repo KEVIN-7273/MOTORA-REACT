@@ -175,6 +175,7 @@
 .view-all {
   margin-right: 8px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .slider-arrow {
@@ -550,6 +551,10 @@
     align-items: stretch;
   }
 
+  .selector-inputs .MuiTextField-root {
+    width: 100%;
+  }
+
   .static-box {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
@@ -562,6 +567,10 @@
 }
 
 @media (max-width: 560px) {
+  .section-head.row .section-sub {
+    font-size: 15px;
+  }
+
   .categories,
   .cards-frame,
   .customers,
