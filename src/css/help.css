@@ -3,10 +3,6 @@
   padding-bottom: 30px;
 }
 
-.help-container {
-  max-width: 980px !important;
-}
-
 .help-menu {
   padding: 6px;
   border-radius: 16px;
@@ -98,6 +94,33 @@
   margin: 0;
   color: var(--text-soft);
   line-height: 1.6;
+}
+
+.rule-help {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent), var(--sky));
+  border: none;
+  color: #ffffff;
+}
+
+.rule-help p {
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.rule-help .MuiButton-root {
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: none;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.rule-help .MuiButton-root:hover {
+  background: var(--accent-light);
 }
 
 .rules-note {
