@@ -188,66 +188,55 @@
   line-height: 1.6;
 }
 
-.admin-letter-box {
-  padding: 28px;
-  border-radius: 18px;
+.contact-card {
+  padding: 30px;
+  border-radius: 20px;
   background: #ffffff;
   border: 1px solid var(--line);
 }
 
-.admin-letter-title {
+.contact-title {
   font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   font-weight: 600;
 }
 
-.admin-letter-box > p {
-  margin: 6px 0 18px;
+.contact-text {
+  margin: 6px 0 22px;
   color: var(--muted);
 }
 
-.admin-letter-frame {
+.contact-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-.admin-letter-frame label {
-  color: var(--text-soft);
-  font-size: 14px;
-  font-weight: 500;
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
-.admin-letter-frame input,
-.admin-letter-frame textarea {
-  margin-bottom: 8px;
-  padding: 11px 14px;
+.contact-form .MuiOutlinedInput-root {
   border-radius: 12px;
-  border: 1px solid var(--line);
   background: #f9fbfe;
-  font-family: inherit;
-  font-size: 15px;
-  outline: none;
 }
 
-.admin-letter-frame input:focus,
-.admin-letter-frame textarea:focus {
-  border-color: var(--accent);
+.contact-form .MuiOutlinedInput-root.Mui-focused {
   background: #ffffff;
 }
 
-.admin-letter-frame textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.admin-letter-button {
+.contact-actions {
   display: flex;
   justify-content: flex-end;
+  margin-top: 8px;
 }
 
-.admin-letter-button .MuiButton-root {
-  padding: 8px 34px;
+.contact-actions .MuiButton-root {
+  padding: 10px 28px;
   border-radius: 999px;
   box-shadow: none;
+  text-transform: none;
+  font-weight: 600;
 }
