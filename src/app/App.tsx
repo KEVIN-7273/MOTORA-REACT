@@ -1,18 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Route, Switch, useLocation } from "react-router-dom";
 import { Alert, Snackbar } from "@mui/material";
 import { CartItem } from "../lib/types/search";
-import HomePage from "./screens/homePage";
-import ProductsPage from "./screens/productsPage";
-import OrdersPage from "./screens/ordersPage";
-import UserPage from "./screens/userPage";
-import HelpPage from "./screens/helpPage";
-import NotFound from "./screens/notFound";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
 import BackToTop from "./components/backToTop";
+import PageLoader from "./components/pageLoader";
 import useBasket from "./hooks/useBasket";
 import { useGlobals } from "./hooks/useGlobals";
 import MemberService from "./services/MemberService";
@@ -21,6 +16,14 @@ import { Messages } from "../lib/config";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
+
+// har bir sahifa kerak bo'lganda alohida yuklanadi
+const HomePage = lazy(() => import("./screens/homePage"));
+const ProductsPage = lazy(() => import("./screens/productsPage"));
+const OrdersPage = lazy(() => import("./screens/ordersPage"));
+const UserPage = lazy(() => import("./screens/userPage"));
+const HelpPage = lazy(() => import("./screens/helpPage"));
+const NotFound = lazy(() => import("./screens/notFound"));
 
 function App() {
   const location = useLocation();
@@ -108,26 +111,28 @@ function App() {
           handleLogoutRequest={handleLogoutRequest}
         />
       )}
-      <Switch>
-        <Route path="/products">
-          <ProductsPage onAdd={addToCartHandler} />
-        </Route>
-        <Route path="/orders">
-          <OrdersPage />
-        </Route>
-        <Route path="/member-page">
-          <UserPage />
-        </Route>
-        <Route path="/help">
-          <HelpPage />
-        </Route>
-        <Route exact path="/">
-          <HomePage onAdd={addToCartHandler} />
-        </Route>
-        <Route path="*">
-          <NotFound />
-        </Route>
-      </Switch>
+      <Suspense fallback={<PageLoader />}>
+        <Switch>
+          <Route path="/products">
+            <ProductsPage onAdd={addToCartHandler} />
+          </Route>
+          <Route path="/orders">
+            <OrdersPage />
+          </Route>
+          <Route path="/member-page">
+            <UserPage />
+          </Route>
+          <Route path="/help">
+            <HelpPage />
+          </Route>
+          <Route exact path="/">
+            <HomePage onAdd={addToCartHandler} />
+          </Route>
+          <Route path="*">
+            <NotFound />
+          </Route>
+        </Switch>
+      </Suspense>
       <Footer />
       <BackToTop />
       <Snackbar

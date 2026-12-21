@@ -169,3 +169,26 @@
   text-transform: none;
   font-weight: 600;
 }
+
+/* ===== Sahifa yuklanmoqda ===== */
+.page-loader {
+  min-height: 70vh;
+}
+
+.page-loader-line.MuiLinearProgress-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1300;
+  height: 3px;
+}
+
+.page-loader-box {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60vh;
+  color: var(--muted);
+  font-size: 14px;
+}
