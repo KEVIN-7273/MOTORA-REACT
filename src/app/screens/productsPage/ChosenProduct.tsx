@@ -31,6 +31,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CancelIcon from "@mui/icons-material/Cancel";
 import Reviews from "./Reviews";
 import PartsSlider from "../../components/partsSlider";
+import RecentParts from "../homePage/RecentParts";
 import { setChosenProduct, setStore } from "./slice";
 import { retrieveChosenProduct, retrieveStore } from "./selector";
 import { Product } from "../../../lib/types/product";
@@ -388,6 +389,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
           emptyText=""
         />
       )}
+      <RecentParts onAdd={onAdd} exceptId={productId} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import CarSelector from "./CarSelector";
 import Categories from "./Categories";
 import PopularParts from "./PopularParts";
 import NewParts from "./NewParts";
+import RecentParts from "./RecentParts";
 import Statistics from "./Statistics";
 import WhyUs from "./WhyUs";
 import Brands from "./Brands";
@@ -57,6 +58,7 @@ export default function HomePage(props: HomePageProps) {
       <PopularParts loading={loading} onAdd={onAdd} />
       <Statistics />
       <NewParts loading={loading} onAdd={onAdd} />
+      <RecentParts onAdd={onAdd} />
       <WhyUs />
       <Brands />
       <TopCustomers />
