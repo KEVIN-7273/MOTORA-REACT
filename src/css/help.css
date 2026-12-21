@@ -71,14 +71,67 @@
   line-height: 28px;
 }
 
+.faq-section {
+  gap: 20px;
+}
+
+.faq-toolbar {
+  gap: 14px;
+}
+
+.faq-search .MuiOutlinedInput-root {
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.faq-groups {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.faq-groups .MuiChip-root {
+  font-weight: 600;
+}
+
+.faq-groups .MuiChip-outlined {
+  background: #ffffff;
+  border-color: var(--line);
+}
+
 .accordion-menu {
   gap: 10px;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-group {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .accordion-menu .MuiAccordion-root {
   border-radius: 14px !important;
   border: 1px solid var(--line);
   box-shadow: none;
+}
+
+.accordion-menu .MuiAccordion-root.Mui-expanded {
+  border-color: var(--accent-line);
+  box-shadow: 0 10px 26px rgba(31, 111, 178, 0.08);
+}
+
+.accordion-menu .MuiAccordionSummary-root {
+  padding: 4px 18px;
 }
 
 .accordion-menu .MuiAccordion-root::before {
@@ -90,6 +143,7 @@
 }
 
 .accordion-menu .MuiAccordionDetails-root {
+  padding: 0 18px 18px;
   color: var(--text-soft);
   line-height: 1.6;
 }
