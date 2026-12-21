@@ -75,3 +75,20 @@
   box-shadow: none;
 }
 
+
+/* ===== Yuqoriga qaytish tugmasi ===== */
+.back-to-top.MuiFab-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  background: #ffffff;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  box-shadow: 0 10px 24px rgba(31, 111, 178, 0.18);
+}
+
+.back-to-top.MuiFab-root:hover {
+  background: var(--accent);
+  color: #ffffff;
+}

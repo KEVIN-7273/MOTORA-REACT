@@ -11,6 +11,7 @@ import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
+import BackToTop from "./components/backToTop";
 import useBasket from "./hooks/useBasket";
 import { useGlobals } from "./hooks/useGlobals";
 import MemberService from "./services/MemberService";
@@ -124,6 +125,7 @@ function App() {
         </Route>
       </Switch>
       <Footer />
+      <BackToTop />
       <Snackbar
         open={addedName !== ""}
         autoHideDuration={2200}
