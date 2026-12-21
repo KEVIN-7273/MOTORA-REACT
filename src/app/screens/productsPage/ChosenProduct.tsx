@@ -312,7 +312,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
         </Stack>
 
         <Box className="detail-tabs">
-          <Tabs value={tab} onChange={(e, value) => setTab(value)}>
+          <Tabs
+            value={tab}
+            onChange={(e, value) => setTab(value)}
+            variant="scrollable"
+            scrollButtons={false}
+          >
             <Tab label="Description" value="description" />
             <Tab label={`Compatibility (${vehicles.length || "all"})`} value="fits" />
             <Tab label={`Reviews (${chosenProduct.productReviews})`} value="reviews" />
