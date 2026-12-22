@@ -132,7 +132,7 @@ export default function Navbar(props: NavbarOwnProps) {
 
             {!authMember ? (
               <Button
-                variant="contained"
+                variant="outlined"
                 className="login-button"
                 onClick={() => setLoginOpen(true)}
               >

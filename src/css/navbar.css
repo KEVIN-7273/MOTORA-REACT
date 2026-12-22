@@ -98,8 +98,10 @@
 
 .login-button {
   border-radius: 999px !important;
-  padding: 7px 24px !important;
-  box-shadow: 0 6px 16px rgba(31, 111, 178, 0.25) !important;
+  padding: 6px 22px !important;
+  border-width: 1.5px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 600 !important;
 }
 
 .user-avatar {
