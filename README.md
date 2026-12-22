@@ -37,7 +37,7 @@ The backend (REST API and admin panel) lives in [KEVIN-7273/MOTORA](https://gith
 - Reviews with a star rating.
 
 **Account**
-- Sign up and login dialog, profile page with photo upload, points and order statistics.
+- Login and Sign up buttons in the navbar (and in the mobile menu) open the account dialog; profile page with photo upload, points and order statistics.
 
 **Interface**
 - Hero slider, animated sections and counters, skeleton loading, toast messages.
