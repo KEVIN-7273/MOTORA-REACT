@@ -142,7 +142,7 @@ export default function Navbar(props: NavbarOwnProps) {
                 </Button>
                 <Button
                   variant="contained"
-                  className="signup-button"
+                  className="nav-signup-button"
                   onClick={() => setSignupOpen(true)}
                 >
                   Sign up
@@ -237,7 +237,7 @@ export default function Navbar(props: NavbarOwnProps) {
             <span>New to MOTORA? Create a free account.</span>
             <Button
               variant="contained"
-              className="signup-button"
+              className="nav-signup-button"
               onClick={() => {
                 setDrawerOpen(false);
                 setSignupOpen(true);
