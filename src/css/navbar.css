@@ -729,6 +729,10 @@
 }
 
 @media (max-width: 560px) {
+  .auth-buttons .signup-button {
+    display: none;
+  }
+
   .success-actions {
     flex-direction: column !important;
     width: 100%;
