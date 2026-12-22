@@ -308,18 +308,6 @@
   background: linear-gradient(0deg, var(--bg), transparent);
 }
 
-.hero-credit {
-  position: absolute;
-  right: 16px;
-  bottom: 150px;
-  z-index: 2;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--muted);
-  font-size: 11px;
-}
-
 .hero-content {
   position: relative;
   z-index: 5;
@@ -656,11 +644,6 @@
   .hero-swiper .swiper-button-prev,
   .hero-swiper .swiper-button-next {
     display: none;
-  }
-
-  .hero-credit {
-    top: 92px;
-    bottom: auto;
   }
 }
 

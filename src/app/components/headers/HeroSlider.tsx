@@ -19,7 +19,6 @@ const slides = [
     text: "Engine, brakes, filters and more. Choose your car and see only the parts that fit.",
     link: "/products",
     button: "Shop parts",
-    credit: "Hyundai Sonata · Photo: Benespit, CC BY-SA 4.0",
   },
   {
     image: "/img/cars/sportage.jpg",
@@ -29,7 +28,6 @@ const slides = [
     text: "Shock absorbers, brake discs and pads for Tucson, Sportage and Torres.",
     link: "/products?category=SUSPENSION",
     button: "See suspension",
-    credit: "Kia Sportage · Photo: MercurySable99, CC BY-SA 4.0",
   },
   {
     image: "/img/cars/genesis-g80.jpg",
@@ -39,7 +37,6 @@ const slides = [
     text: "Oil filter, air filter and spark plugs in one order. Delivery is free from $100.",
     link: "/products?category=FILTER",
     button: "Shop filters",
-    credit: "Genesis G80 · Photo: Mr.choppers, CC BY-SA 3.0",
   },
 ];
 
@@ -70,9 +67,7 @@ export default function HeroSlider(props: HeroSliderProps) {
             <Box
               className="hero-slide"
               style={{ backgroundImage: `url(${slide.image})` }}
-            >
-              <span className="hero-credit">{slide.credit}</span>
-            </Box>
+            />
           </SwiperSlide>
         ))}
       </Swiper>
