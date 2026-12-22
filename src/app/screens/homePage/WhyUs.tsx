@@ -37,9 +37,6 @@ export default function WhyUs() {
         <Stack className="why-box">
           <Reveal className="why-image">
             <img src="/img/cars/kia-k5.jpg" alt="Kia K5" loading="lazy" />
-            <span className="why-credit">
-              Kia K5 · Photo: Benespit, CC BY-SA 4.0
-            </span>
             <Box className="why-float">
               <b>10 years</b>
               <span>with Korean cars</span>

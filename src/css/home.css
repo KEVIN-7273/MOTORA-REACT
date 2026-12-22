@@ -280,17 +280,6 @@
   box-shadow: 0 24px 48px rgba(30, 42, 56, 0.15);
 }
 
-.why-credit {
-  position: absolute;
-  left: 14px;
-  top: 14px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--muted);
-  font-size: 11px;
-}
-
 .why-float {
   position: absolute;
   right: -24px;
