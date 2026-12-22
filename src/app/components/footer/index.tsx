@@ -101,7 +101,7 @@ export default function Footer() {
 
         <Stack className="footer-bottom">
           <span>© 2026 MOTORA. All rights reserved.</span>
-          <span>Car and part photos: Wikimedia Commons (CC BY / CC BY-SA)</span>
+          <span>Genuine parts for Hyundai, Kia, Genesis and KGM</span>
         </Stack>
       </Container>
     </footer>
