@@ -430,12 +430,6 @@
   line-height: 1.8;
 }
 
-.photo-credit {
-  margin: 16px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
 .fits-table {
   border-radius: 14px;
   border: 1px solid var(--line);

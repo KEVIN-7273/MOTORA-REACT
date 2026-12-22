@@ -151,9 +151,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
     ? chosenProduct.productImages.map((image) => `${serverApi}/${image}`)
     : ["/img/part-placeholder.svg"];
   const vehicles = chosenProduct.productVehicles as Vehicle[];
-  const [description, photoCredit] = (chosenProduct.productDesc ?? "").split(
-    "\n\nPhoto:"
-  );
+  const description = chosenProduct.productDesc ?? "";
   const left = chosenProduct.productLeftCount;
   const categoryName = chosenProduct.productCategory.replace("_", " & ");
 
@@ -370,9 +368,6 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 <p className="desc-text">
                   {description ? description : "No description"}
                 </p>
-                {photoCredit && (
-                  <p className="photo-credit">Photo: {photoCredit.trim()}</p>
-                )}
               </Box>
             )}
 
