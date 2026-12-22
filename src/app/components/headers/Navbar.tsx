@@ -232,6 +232,31 @@ export default function Navbar(props: NavbarOwnProps) {
             </NavLink>
           ))}
         </Stack>
+        {!authMember && (
+          <Stack className="drawer-auth">
+            <span>New to MOTORA? Create a free account.</span>
+            <Button
+              variant="contained"
+              className="signup-button"
+              onClick={() => {
+                setDrawerOpen(false);
+                setSignupOpen(true);
+              }}
+            >
+              Sign up
+            </Button>
+            <Button
+              variant="outlined"
+              className="login-button"
+              onClick={() => {
+                setDrawerOpen(false);
+                setLoginOpen(true);
+              }}
+            >
+              Login
+            </Button>
+          </Stack>
+        )}
       </Drawer>
     </header>
   );

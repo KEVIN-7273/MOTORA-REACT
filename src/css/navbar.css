@@ -269,6 +269,15 @@
   font-weight: 700;
 }
 
+.drawer-auth {
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .drawer-links a {
   padding: 12px 14px;
   border-radius: 12px;
