@@ -107,10 +107,10 @@ src/
 | `npm start` | Runs the app in development mode |
 | `npm run build` | Builds the production version into `build/` |
 
-## Photo credits
+## Photos
 
-Car and part photos are from [Wikimedia Commons](https://commons.wikimedia.org/) under CC BY and CC BY-SA licenses.
-The author and license of every photo are shown on the site: under the hero photos and in the description of each part.
+Car photos are official press images of Hyundai, Kia and Genesis models.
+Part photos are catalog images of new parts on a white background.
 
 ## Author
 
