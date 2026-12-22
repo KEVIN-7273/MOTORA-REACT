@@ -49,6 +49,7 @@ export default function Navbar(props: NavbarOwnProps) {
     onRemove,
     onDelete,
     onDeleteAll,
+    setSignupOpen,
     setLoginOpen,
     anchorEl,
     handleLogoutClick,
@@ -131,13 +132,22 @@ export default function Navbar(props: NavbarOwnProps) {
             />
 
             {!authMember ? (
-              <Button
-                variant="outlined"
-                className="login-button"
-                onClick={() => setLoginOpen(true)}
-              >
-                Login
-              </Button>
+              <Stack className="auth-buttons">
+                <Button
+                  variant="outlined"
+                  className="login-button"
+                  onClick={() => setLoginOpen(true)}
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="contained"
+                  className="signup-button"
+                  onClick={() => setSignupOpen(true)}
+                >
+                  Sign up
+                </Button>
+              </Stack>
             ) : (
               <img
                 className="user-avatar"

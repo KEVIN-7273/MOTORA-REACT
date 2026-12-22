@@ -104,6 +104,20 @@
   font-weight: 600 !important;
 }
 
+.auth-buttons {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.signup-button {
+  border-radius: 999px !important;
+  padding: 7px 22px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(31, 111, 178, 0.25) !important;
+}
+
 .user-avatar {
   width: 40px;
   height: 40px;
